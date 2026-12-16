@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "generatedAt": "2026-06-30T12:05:24.852Z",
+  "schemaVersion": 3,
+  "generatedAt": "2026-12-16T16:38:33.213Z",
   "refs": {
     "catalog": "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@catalog",
     "assets": "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@assets"
@@ -12,7 +12,6 @@
   "skills": [
     {
       "id": "china-admin-boundaries",
-      "name": "China Admin Boundaries",
       "displayName": "China Admin Boundaries",
       "version": "0.1.0",
       "description": "Official, compliant vector boundaries of China's provinces, cities and counties.",
@@ -24,12 +23,10 @@
         "vector-data"
       ],
       "author": "GeoCode",
-      "minClientVersion": "0.9.0",
       "license": "MIT",
       "deprecated": false,
       "size": 18820846,
       "fileCount": 4,
-      "updatedAt": "2026-06-30T12:05:24.852Z",
       "downloadCount": 245,
       "packageFiles": [
         {
@@ -56,7 +53,6 @@
     },
     {
       "id": "china-statistics-data",
-      "name": "China Statistics Data",
       "displayName": "China Statistics Data",
       "version": "0.1.1",
       "description": "Guidance for finding and downloading official thematic statistics from the National Bureau of Statistics of China.",
@@ -68,12 +64,10 @@
         "data-download"
       ],
       "author": "GeoCode",
-      "minClientVersion": "0.9.0",
       "license": "MIT",
       "deprecated": false,
       "size": 11164,
       "fileCount": 1,
-      "updatedAt": "2026-06-30T12:05:24.852Z",
       "downloadCount": 162,
       "packageFiles": [
         {
@@ -85,9 +79,8 @@
     },
     {
       "id": "docx-reader",
-      "name": "DOCX Skill",
       "displayName": "DOCX Skill",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Create, read, edit, convert, and review Word/DOCX documents.",
       "tags": [
         "docx",
@@ -96,17 +89,15 @@
         "editing"
       ],
       "author": "K-Dense Inc.",
-      "minClientVersion": "0.9.0",
       "license": "MIT",
       "deprecated": false,
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
-      "size": 1121046,
+      "size": 1121053,
       "fileCount": 60,
-      "updatedAt": "2026-06-30T12:05:24.852Z",
       "downloadCount": 245,
       "packageFiles": [
         {
-          "source": "core/docx-reader/SKILL.5ad3b4d7.md",
+          "source": "core/docx-reader/SKILL.acbda34b.md",
           "dest": "SKILL.md",
           "ref": "catalog"
         },
@@ -409,7 +400,6 @@
     },
     {
       "id": "gee-scripting",
-      "name": "GEE Scripting",
       "displayName": "GEE Scripting",
       "version": "0.1.0",
       "description": "Guidance for writing and running Google Earth Engine scripts.",
@@ -419,12 +409,10 @@
         "remote-sensing"
       ],
       "author": "GeoCode",
-      "minClientVersion": "0.9.0",
       "license": "MIT",
       "deprecated": false,
       "size": 62085,
       "fileCount": 5,
-      "updatedAt": "2026-06-30T12:05:24.852Z",
       "downloadCount": 264,
       "packageFiles": [
         {
@@ -455,35 +443,7 @@
       ]
     },
     {
-      "id": "hello-geocode",
-      "name": "Hello GeoCode",
-      "displayName": "Hello GeoCode",
-      "version": "0.1.1",
-      "description": "A minimal sample skill verifying the GeoCode store pipeline.",
-      "tags": [
-        "sample",
-        "hello-world",
-        "verification"
-      ],
-      "author": "GeoCode",
-      "minClientVersion": "0.9.0",
-      "license": "MIT",
-      "deprecated": true,
-      "size": 1196,
-      "fileCount": 1,
-      "updatedAt": "2026-06-30T12:05:24.852Z",
-      "downloadCount": 115,
-      "packageFiles": [
-        {
-          "source": "core/hello-geocode/SKILL.24e1f28b.md",
-          "dest": "SKILL.md",
-          "ref": "catalog"
-        }
-      ]
-    },
-    {
       "id": "pdf",
-      "name": "PDF Skill",
       "displayName": "PDF Skill",
       "version": "0.2.0",
       "description": "Read, create, edit, merge, split, OCR, and fill PDF files.",
@@ -494,13 +454,11 @@
         "ocr"
       ],
       "author": "K-Dense Inc.",
-      "minClientVersion": "0.9.0",
       "license": "MIT",
       "deprecated": false,
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
       "size": 57540,
       "fileCount": 11,
-      "updatedAt": "2026-06-30T12:05:24.852Z",
       "downloadCount": 182,
       "packageFiles": [
         {
@@ -562,7 +520,6 @@
     },
     {
       "id": "projection-selection",
-      "name": "Projection Selection",
       "displayName": "Projection Selection",
       "version": "0.1.0",
       "description": "Choose the right projected coordinate system for the task at hand.",
@@ -573,12 +530,10 @@
         "gis"
       ],
       "author": "GeoCode",
-      "minClientVersion": "0.9.0",
       "license": "MIT",
       "deprecated": false,
       "size": 25812,
       "fileCount": 2,
-      "updatedAt": "2026-06-30T12:05:24.852Z",
       "downloadCount": 255,
       "packageFiles": [
         {
@@ -595,7 +550,6 @@
     },
     {
       "id": "thematic-map",
-      "name": "Thematic Mapping",
       "displayName": "Thematic Mapping",
       "version": "0.3.1",
       "description": "Compose polished thematic maps that follow cartographic conventions.",
@@ -606,12 +560,10 @@
         "visualization"
       ],
       "author": "GeoCode",
-      "minClientVersion": "0.9.0",
       "license": "MIT",
       "deprecated": false,
       "size": 6846856,
       "fileCount": 15,
-      "updatedAt": "2026-06-30T12:05:24.852Z",
       "downloadCount": 405,
       "packageFiles": [
         {
@@ -692,35 +644,7 @@
       ]
     },
     {
-      "id": "update-test",
-      "name": "Update Test",
-      "displayName": "Update Test",
-      "version": "0.1.2",
-      "description": "用于验证 GeoCode 技能商店升级流程的一次性测试技能。安装一次后,服务端再 bump 版本号,即可在「设置 → 技能商店」里看到 [更新] 标记。",
-      "tags": [
-        "sample",
-        "test",
-        "update-flow"
-      ],
-      "author": "GeoCode",
-      "minClientVersion": "0.9.0",
-      "license": "MIT",
-      "deprecated": true,
-      "size": 1385,
-      "fileCount": 1,
-      "updatedAt": "2026-06-30T12:05:24.852Z",
-      "downloadCount": 57,
-      "packageFiles": [
-        {
-          "source": "core/update-test/SKILL.fe0b6e15.md",
-          "dest": "SKILL.md",
-          "ref": "catalog"
-        }
-      ]
-    },
-    {
       "id": "xlsx",
-      "name": "XLSX",
       "displayName": "XLSX",
       "version": "0.1.0",
       "description": "Create, edit, analyze, and recalculate Excel workbooks.",
@@ -731,13 +655,11 @@
         "workbook"
       ],
       "author": "K-Dense Inc.",
-      "minClientVersion": "0.9.0",
       "license": "MIT",
       "deprecated": false,
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
       "size": 1093662,
       "fileCount": 53,
-      "updatedAt": "2026-06-30T12:05:24.852Z",
       "downloadCount": 244,
       "packageFiles": [
         {
@@ -1008,5 +930,5 @@
       ]
     }
   ],
-  "lastStatsAt": "2026-12-03T11:25:09.916Z"
+  "lastStatsAt": "2026-12-16T16:38:35.381Z"
 }
