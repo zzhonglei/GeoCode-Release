@@ -58,15 +58,6 @@ export async function exists(p) {
   }
 }
 
-/** Read file as utf-8, returning undefined if missing. */
-export async function readTextOptional(p) {
-  try {
-    return await fs.readFile(p, "utf-8")
-  } catch {
-    return undefined
-  }
-}
-
 /**
  * List all skill IDs (one per top-level directory under contributions/).
  * Returns an empty array if contributions/ doesn't exist.
