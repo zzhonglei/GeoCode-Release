@@ -4,6 +4,5 @@
   "description": "Choose the right projected coordinate system for the task at hand.",
   "author": "GeoCode",
   "tags": ["projection", "crs", "cartography", "gis"],
-  "minClientVersion": "0.9.0",
   "license": "MIT"
 }

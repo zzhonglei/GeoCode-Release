@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Fill downloadCount in store/catalog.json from a date-bucket ledger built off
-// jsdelivr's free stats API. See docs/stats-two-branch-design.md §4.
+// jsdelivr's free stats API (docs/CATALOG.md 5).
 //
 // Ledger (stats-history.json) — the source of truth — keyed ref -> path -> {date: hits}:
 //   { "catalog": { "/core/pdf/SKILL.f2.md": { "2026-06-20": 2, ... } },

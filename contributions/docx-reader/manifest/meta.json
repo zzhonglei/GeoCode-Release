@@ -4,7 +4,6 @@
   "description": "Create, read, edit, convert, and review Word/DOCX documents.",
   "author": "K-Dense Inc.",
   "tags": ["docx", "word", "document", "editing"],
-  "minClientVersion": "0.9.0",
   "license": "MIT",
   "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills"
 }

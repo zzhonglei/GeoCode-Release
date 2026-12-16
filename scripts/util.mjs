@@ -3,6 +3,7 @@
 
 import { promises as fs } from "node:fs"
 import path from "node:path"
+import { createHash } from "node:crypto"
 import { fileURLToPath } from "node:url"
 
 const __filename = fileURLToPath(import.meta.url)
@@ -76,12 +77,13 @@ export async function listContributionIds() {
   return entries.filter((e) => e.isDirectory() && !e.name.startsWith(".")).map((e) => e.name)
 }
 
-/** Recursively walk a directory and return file paths relative to root. */
+/** Recursively walk a directory and return file paths relative to root, skipping hidden entries (.DS_Store and the like). */
 export async function walkFiles(root) {
   const out = []
   async function visit(dir, prefix) {
     const entries = await fs.readdir(dir, { withFileTypes: true })
     for (const entry of entries) {
+      if (entry.name.startsWith(".")) continue
       const full = path.join(dir, entry.name)
       const rel = prefix ? `${prefix}/${entry.name}` : entry.name
       if (entry.isDirectory()) {
@@ -93,4 +95,17 @@ export async function walkFiles(root) {
   }
   if (await exists(root)) await visit(root, "")
   return out
+}
+
+/**
+ * Where a skill file is published on its branch: core/<id>/<path>, with the first 8 hex digits of
+ * the file's SHA-256 inserted before the extension (scripts/run.py -> scripts/run.1a2b3c4d.py). The
+ * download-count harvest recognizes SKILL.md by this form (docs/CATALOG.md 4).
+ */
+export function publishedSource(id, relPath, buf) {
+  const hash = createHash("sha256").update(buf).digest("hex").slice(0, 8)
+  const ext = path.posix.extname(relPath)
+  const dir = path.posix.dirname(relPath)
+  const hashed = `${path.posix.basename(relPath, ext)}.${hash}${ext}`
+  return `core/${id}/${dir === "." ? hashed : `${dir}/${hashed}`}`
 }

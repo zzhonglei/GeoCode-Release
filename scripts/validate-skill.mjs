@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-// Validate every skill under contributions/. Run by .github/workflows/validate.yml
-// on PRs. Exits non-zero with a clear error list when any skill fails.
+// Validate every skill under contributions/. Run by validate.yml on PRs and by
+// publish.yml before every build. Exits non-zero with a clear error list when any skill fails.
 //
 // Per-skill rules:
 //   1. Directory id matches [a-z][a-z0-9-]*[a-z0-9] (URL-safe slug).
 //   2. manifest/README.md exists and is non-empty.
 //   3. manifest/meta.json exists, is valid JSON, and passes the meta schema.
 //   4. skill/SKILL.md exists.
-//   5. skill/SKILL.md frontmatter has non-empty `name` + `description`.
+//   5. skill/SKILL.md frontmatter has `name` equal to the id and a non-empty `description`.
+//   6. A skill whose files changed has a higher version than the published one (docs/CATALOG.md 2.4).
 
 import { promises as fs } from "node:fs"
 import path from "node:path"
@@ -18,7 +19,9 @@ import {
   exists,
   listContributionIds,
   parseFrontmatter,
+  publishedSource,
   readJson,
+  walkFiles,
 } from "./util.mjs"
 
 // ----------------------------------------------------------------------------
@@ -45,75 +48,28 @@ function semverGt(a, b) {
 }
 
 // ----------------------------------------------------------------------------
-// Catalog-branch snapshot (for monotonic version check)
+// Published catalog (the baseline for the version check)
 // ----------------------------------------------------------------------------
 
 /**
- * Detect which contributions/<id>/ directories were modified in this PR.
- *
- * On GitHub Actions PRs, GITHUB_BASE_REF points at the target branch (e.g.
- * "main"); we diff against origin/<base> to get the change set. Outside CI
- * (manual run, push events, local debugging) we have no reliable base, so we
- * return null — the caller treats null as "skip the changed-only filter and
- * only flag downgrades", which is conservative without being annoying.
- *
- * Requires the workflow to checkout with fetch-depth: 0 so the diff base is
- * actually present in the local repo.
+ * Read the published catalog from the catalog branch: id -> { version, sources }. `sources` are the
+ * content-hashed published paths, so they differ exactly when a file was added, removed, renamed or
+ * changed. Empty when the catalog branch has not been fetched.
  */
-function getChangedSkillIds() {
-  const baseRef = process.env.GITHUB_BASE_REF
-  if (!baseRef) return null
-  let out
+function loadPublished() {
+  let text
   try {
-    out = execFileSync(
-      "git",
-      ["diff", "--name-only", `origin/${baseRef}...HEAD`, "--", "contributions/"],
-      { stdio: ["ignore", "pipe", "ignore"], encoding: "utf-8" },
-    )
-  } catch (err) {
-    console.warn(`Warning: git diff against origin/${baseRef} failed (${err.message}); skipping changed-only filter.`)
-    return null
-  }
-  const ids = new Set()
-  for (const line of out.split("\n")) {
-    const m = line.match(/^contributions\/([^/]+)\//)
-    if (m) ids.add(m[1])
-  }
-  return ids
-}
-
-/**
- * Read store/catalog.json from the catalog branch via `git show`. Returns a
- * Map<id, version-string> for skills already published. Returns an empty Map
- * when the branch / file isn't available (first publish, shallow clone, etc.).
- *
- * The version baseline lives on the `catalog` branch (v2 catalog). The retired
- * `release` branch is no longer consulted — see docs/stats-two-branch-design.md §6.5.
- */
-function loadCatalogVersions() {
-  let blob
-  try {
-    blob = execFileSync("git", ["show", "origin/catalog:store/catalog.json"], {
+    text = execFileSync("git", ["show", "origin/catalog:store/catalog.json"], {
       stdio: ["ignore", "pipe", "ignore"],
       encoding: "utf-8",
     })
   } catch {
-    // No catalog branch yet, or no catalog at that path — treat all PR skills
-    // as brand new. The monotonic check then only enforces semver shape.
-    return new Map()
-  }
-  let parsed
-  try {
-    parsed = JSON.parse(blob)
-  } catch (err) {
-    console.warn(`Warning: catalog.json is not valid JSON (${err.message}); skipping monotonic check.`)
+    console.warn("Warning: origin/catalog not fetched; skipping the version check.")
     return new Map()
   }
   const out = new Map()
-  for (const s of parsed?.skills ?? []) {
-    if (typeof s?.id === "string" && typeof s?.version === "string") {
-      out.set(s.id, s.version)
-    }
+  for (const s of JSON.parse(text).skills ?? []) {
+    out.set(s.id, { version: s.version, sources: s.packageFiles.map((f) => f.source).sort() })
   }
   return out
 }
@@ -141,10 +97,9 @@ function validateMeta(meta, errors, prefix) {
 
   requireString("description")
   requireString("author")
-  requireString("minClientVersion")
   requireString("license")
   // version is required and must be MAJOR.MINOR.PATCH. Monotonic check below
-  // (validateVersionMonotonic) compares it against the catalog branch.
+  // (validateVersions) compares it against the catalog branch.
   requireString("version")
   if (typeof meta.version === "string" && meta.version.trim() !== "" && !parseSemver(meta.version)) {
     errors.push(`${prefix} field version must be MAJOR.MINOR.PATCH (e.g. "0.1.0")`)
@@ -253,8 +208,8 @@ async function validateSkill(id, errors) {
     errors.push(`${prefix} skill/SKILL.md missing YAML frontmatter (--- ... ---)`)
     return
   }
-  if (typeof fm.data.name !== "string" || fm.data.name.trim() === "") {
-    errors.push(`${prefix} skill/SKILL.md frontmatter.name must be a non-empty string`)
+  if (fm.data.name !== id) {
+    errors.push(`${prefix} skill/SKILL.md frontmatter.name must be the id "${id}"`)
   }
   if (typeof fm.data.description !== "string" || fm.data.description.trim() === "") {
     errors.push(`${prefix} skill/SKILL.md frontmatter.description must be a non-empty string`)
@@ -278,69 +233,34 @@ async function validateSkill(id, errors) {
 }
 
 // ----------------------------------------------------------------------------
-// Cross-cutting: monotonic version check
+// Version check
 // ----------------------------------------------------------------------------
 
 /**
- * For every PR-modified skill that already exists on the catalog branch,
- * require its meta.json version to be strictly greater than the published
- * version. Brand-new skills (no entry on catalog) are exempt — only their
- * semver shape was already enforced by validateMeta.
- *
- * Skills that are not part of this PR are not checked, so an unrelated PR
- * cannot fail just because some other skill happens to share its current
- * version with the catalog branch.
- *
- * Downgrades are forbidden (===, < both fail). To pull a bad release, ship a
- * higher-numbered patch with the rollback.
- *
- * Outside a PR context (no GITHUB_BASE_REF), we still flag any id that has
- * a numerically lower version than the catalog — that catches accidental
- * downgrades during ad-hoc/manual runs without scaring off contributors who
- * touch unrelated skills.
+ * A version never goes down, and changed files need a higher version: an installed copy only
+ * updates when the version rises. Works the same on a PR and on a direct push to main.
  */
-async function validateVersionMonotonic(ids, errors) {
-  const released = loadCatalogVersions()
-  if (released.size === 0) return // first publish — nothing to compare against
-
-  const changed = getChangedSkillIds() // Set<string> | null
-
+async function validateVersions(ids, errors) {
+  const published = loadPublished()
   for (const id of ids) {
-    const oldStr = released.get(id)
-    if (!oldStr) continue // brand-new skill
+    const before = published.get(id)
+    if (!before) continue // not published yet
+    const meta = await readJson(path.join(CONTRIBUTIONS_DIR, id, "manifest", "meta.json")).catch(() => undefined)
+    const oldVer = parseSemver(before.version)
+    const newVer = parseSemver(meta?.version)
+    if (!oldVer || !newVer) continue // shape errors are reported by validateMeta
 
-    const metaPath = path.join(CONTRIBUTIONS_DIR, id, "manifest", "meta.json")
-    let meta
-    try {
-      meta = await readJson(metaPath)
-    } catch {
-      continue // validateSkill already surfaces this
+    const skillDir = path.join(CONTRIBUTIONS_DIR, id, "skill")
+    const sources = []
+    for (const rel of await walkFiles(skillDir)) {
+      sources.push(publishedSource(id, rel, await fs.readFile(path.join(skillDir, rel))))
     }
-    const newStr = meta?.version
-    const oldVer = parseSemver(oldStr)
-    const newVer = parseSemver(newStr)
-    if (!oldVer) continue // released version itself is malformed; don't double-report
-    if (!newVer) continue // shape error already reported by validateMeta
+    const changed = sources.sort().join("\n") !== before.sources.join("\n")
 
-    // Two enforcement modes:
-    //   - PR context (changed != null): if this skill was edited, demand strict
-    //     bump; if it wasn't edited, skip entirely (== is fine).
-    //   - Non-PR context (changed == null): only forbid downgrade (< old). Equal
-    //     is allowed because we cannot prove anything was modified.
-    if (changed !== null) {
-      if (!changed.has(id)) continue
-      if (!semverGt(newVer, oldVer)) {
-        errors.push(
-          `[${id}] version must be strictly greater than the released version (${oldStr}); got ${newStr}. ` +
-            `Bump patch/minor/major — downgrades and unchanged versions are not allowed when files change.`,
-        )
-      }
-    } else {
-      if (semverGt(oldVer, newVer)) {
-        errors.push(
-          `[${id}] version downgrade detected (released ${oldStr}, got ${newStr}). Downgrades are not allowed.`,
-        )
-      }
+    if (semverGt(oldVer, newVer)) {
+      errors.push(`[${id}] version ${meta.version} is lower than the published ${before.version}`)
+    } else if (changed && !semverGt(newVer, oldVer)) {
+      errors.push(`[${id}] skill/ changed but version is still ${meta.version}; raise it above the published ${before.version}`)
     }
   }
 }
@@ -360,7 +280,7 @@ async function main() {
   for (const id of ids) {
     await validateSkill(id, errors)
   }
-  await validateVersionMonotonic(ids, errors)
+  await validateVersions(ids, errors)
 
   if (errors.length > 0) {
     console.error(`Validation failed for ${errors.length} issue(s):\n`)

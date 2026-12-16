@@ -4,6 +4,5 @@
   "description": "Guidance for finding and downloading official thematic statistics from the National Bureau of Statistics of China.",
   "author": "GeoCode",
   "tags": ["china", "statistics", "nbs", "thematic-data", "data-download"],
-  "minClientVersion": "0.9.0",
   "license": "MIT"
 }

@@ -5,6 +5,5 @@ dist/
 .idea/
 .vscode/
 
-# Local-only notes & docs
+# Local-only notes
 *.local.md
-docs/

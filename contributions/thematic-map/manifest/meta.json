@@ -4,6 +4,5 @@
   "description": "Compose polished thematic maps that follow cartographic conventions.",
   "author": "GeoCode",
   "tags": ["mapping", "cartography", "thematic-map", "visualization"],
-  "minClientVersion": "0.9.0",
   "license": "MIT"
 }

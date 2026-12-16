@@ -42,38 +42,20 @@ jobs:
         with:
           node-version: "20"
 
+      # The catalog branch is the version baseline for validation and holds the ledger.
+      - name: Fetch catalog branch
+        run: git fetch origin catalog --depth 1
+
+      - name: Validate skills
+        run: node scripts/validate-skill.mjs
+
       - name: Build store (catalog + assets trees)
         run: node scripts/build-store.mjs
 
-      # Establish the date-bucket ledger before aggregating.
-      #  - Normal run: preserve the catalog branch's existing ledger. FAIL-FAST —
-      #    a fetch/show error must stop the run, never fall through to an empty
-      #    ledger (a clean write would then wipe every accumulated count).
-      #  - First run ever (catalog branch has no ledger): generate the corrected
-      #    initial ledger from the release history + a live harvest (one-time
-      #    seed; see seed-ledger.mjs). Runs at most once, when no ledger exists.
-      - name: Establish ledger (preserve, or seed on first run)
-        run: |
-          mkdir -p dist/catalog/store
-          # Distinguish "catalog branch genuinely absent" (first run -> seed) from
-          # "couldn't reach origin" (transient -> ABORT). A swallowed fetch error
-          # would make an existing branch look absent and reseed OVER its real
-          # ledger. ls-remote exits non-zero only on a real error; empty output
-          # means the branch does not exist.
-          if ! LS=$(git ls-remote origin catalog 2>/dev/null); then
-            echo "ERROR: cannot query origin for catalog branch (network?). Aborting to avoid reseeding over a real ledger." >&2
-            exit 1
-          fi
-          if [ -n "$LS" ]; then
-            # Branch exists -> its ledger is the source of truth. With bash -e, any
-            # fetch/show failure here aborts the job (never falls through to seed).
-            git fetch origin catalog --depth 1
-            git show "origin/catalog:store/stats-history.json" > dist/catalog/store/stats-history.json
-            echo "Preserved existing ledger ($(wc -c < dist/catalog/store/stats-history.json) bytes)"
-          else
-            echo "catalog branch does not exist — generating corrected initial ledger (one-time seed)."
-            CATALOG_PATH=dist/catalog/store/catalog.json node scripts/seed-ledger.mjs
-          fi
+      # Carry the ledger over from the catalog branch. A failed read stops the run:
+      # continuing with an empty ledger would wipe every accumulated count.
+      - name: Carry over ledger
+        run: git show origin/catalog:store/stats-history.json > dist/catalog/store/stats-history.json
 
       # Fill downloadCount from the ledger + a fresh harvest. FAIL-FAST: a
       # non-zero exit (no data at all, or a corrupt ledger) aborts the whole
