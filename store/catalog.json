@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-16T16:38:33.213Z",
+  "generatedAt": "2026-12-17T15:56:03.165Z",
   "refs": {
     "catalog": "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@catalog",
-    "assets": "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@assets"
+    "assets": "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@0a5b0ecef55c840b1b97140c9e4d949c8072ad61"
   },
   "fallbackRefs": {
     "catalog": "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/catalog",
@@ -930,5 +930,5 @@
       ]
     }
   ],
-  "lastStatsAt": "2026-12-16T16:38:35.381Z"
+  "lastStatsAt": "2026-12-17T15:56:04.405Z"
 }
