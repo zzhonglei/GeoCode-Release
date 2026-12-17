@@ -114,7 +114,6 @@ async function buildSkill(id) {
     deprecated: meta.deprecated === true,
     ...(typeof meta.sourceUrl === "string" && meta.sourceUrl.trim() ? { sourceUrl: meta.sourceUrl.trim() } : {}),
     size: totalBytes,
-    fileCount: skillFiles.length,
     downloadCount: 0,
     packageFiles,
   }

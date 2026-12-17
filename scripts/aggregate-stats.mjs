@@ -1,94 +1,52 @@
 #!/usr/bin/env node
-// Fill downloadCount in store/catalog.json from a date-bucket ledger built off
-// jsdelivr's free stats API (docs/CATALOG.md 5).
+// Fill downloadCount in store/catalog.json from the ledger stats-history.json, which keeps jsdelivr's daily hits on
+// the catalog branch's SKILL.md files (docs/CATALOG.md 5).
 //
-// Ledger (stats-history.json) — the source of truth — keyed ref -> path -> {date: hits}:
-//   { "catalog": { "/core/pdf/SKILL.f2.md": { "2026-06-20": 2, ... } },
-//     "release": { "/core/gee.../SKILL.d9.md": { "2026-05-04": 9, ... } } }
+// Ledger: { "catalog": { "/core/<id>/SKILL.<hash>.md": { "<date>": hits, ... } } }. It is the source of truth: a
+// skill's downloadCount is the sum over every date of every SKILL.md path of the skill, so each version's downloads
+// add up. Downloads through the retired release branch, which older clients used, were folded into a "seed" bucket
+// under each skill's SKILL.md path of the time; they add up the same way, and no harvest writes that bucket.
 //
-//   downloadCount(skill) = Σ_ref Σ_{paths of that skill's SKILL.md} Σ_date  ledger[ref][path][date]
-//
-// Why a date-bucket ledger (not "max of the year-window total"):
-//   - True all-time cumulative: each calendar day is counted once and kept
-//     forever -> immune to jsdelivr's 1-year window aging.
-//   - Cross-version: each skill version is a new SKILL.<hash> path; their day
-//     buckets simply sum.
-//   - Cross-population during transition: @release (old clients) and @catalog
-//     (new clients) are DISTINCT request populations -> keyed per ref and SUMMED
-//     (NOT max-merged across refs).
-//
-// Capture queries BOTH period=day and period=year per ref:
-//   - day  -> guarantees a freshly published SKILL.<hash> is recorded the day it
-//             is installed. The `catalog` branch has no schema files crowding the
-//             per-day top-100, so frequent updates never lose counts.
-//   - year -> backfill / catch-up if the cron missed ticks.
-//   Both max-merge into the same ledger.
-//
-// Bucket merge rule: ledger[ref][path][date] = max(stored, fetched). NEVER +=.
-//   jsdelivr lags ~2 days, so recent buckets keep rising across harvests; max
-//   converges to the final value while += would double-count the same day.
+// Both period=day and period=year are queried: the stats API returns only the top 100 files, and day records a new
+// SKILL.<hash> the day it is installed; year catches up on runs that were missed. A bucket takes the larger of the
+// stored and the fetched hits, never their sum: jsdelivr lags about two days, so a recent day keeps rising across runs.
 
 import { promises as fs } from "node:fs"
 import path from "node:path"
 
 const REPO = "zzhonglei/GeoCode-Release"
-// Refs whose SKILL.md hits we COUNT. `assets` is never queried (we don't count
-// asset files). `release` is no longer queried: its lifetime contribution was
-// folded into the catalog ledger as a frozen seed (see fold-release-into-catalog.mjs),
-// so the catalog branch's stats are now self-contained and the release branch can be
-// retired without affecting downloadCount. Re-harvesting it would also double-count
-// the seed, so it must stay out of this list.
-const QUERY_REFS = ["catalog"]
+const BRANCH = "catalog"
 const PERIODS = ["day", "year"]
 
-// publish.yml points CATALOG_PATH at dist/catalog/store/catalog.json (built but
-// not yet deployed); refresh-stats.yml runs against the catalog branch's
-// ./store/catalog.json. The ledger lives next to the catalog.
-const CATALOG_PATH = process.env.CATALOG_PATH
-  ? path.resolve(process.env.CATALOG_PATH)
-  : path.resolve("./store/catalog.json")
-const HISTORY_PATH = path.join(path.dirname(CATALOG_PATH), "stats-history.json")
+// publish.yml points CATALOG_PATH at the built catalog before it is deployed; refresh-stats.yml runs on the catalog
+// branch, where it is ./store/catalog.json. The ledger lives beside the catalog.
+const CATALOG_PATH = path.resolve(process.env.CATALOG_PATH ?? "./store/catalog.json")
+const LEDGER_PATH = path.join(path.dirname(CATALOG_PATH), "stats-history.json")
 
-// Only SKILL.md counts as the per-install proxy (one fetch per install).
 const SKILL_PATH_REGEX = /^\/core\/([^/]+)\/SKILL\.[a-f0-9]+\.md$/
 
-function statsUrl(ref, period) {
-  return `https://data.jsdelivr.com/v1/stats/packages/gh/${REPO}@${ref}/files?period=${period}&limit=100`
-}
-
-/**
- * Fetch one (ref, period). Returns [{ name, dates: {date: hits} }].
- * 404 -> [] (branch not served yet / no data). Throws on real errors so the
- * caller can skip just this (ref, period) and keep the rest.
- */
-async function fetchFiles(ref, period) {
-  const res = await fetch(statsUrl(ref, period), { headers: { Accept: "application/json" } })
-  if (res.status === 404) return []
-  if (!res.ok) throw new Error(`stats ${ref}/${period}: ${res.status} ${res.statusText}`)
+/** The branch's files with hits in one period: [{ name, dates: { date: hits } }]. */
+async function fetchFiles(period) {
+  const url = `https://data.jsdelivr.com/v1/stats/packages/gh/${REPO}@${BRANCH}/files?period=${period}&limit=100`
+  const res = await fetch(url, { headers: { Accept: "application/json" } })
+  if (!res.ok) throw new Error(`stats ${period}: ${res.status} ${res.statusText}`)
   const body = await res.json()
-  if (!Array.isArray(body)) throw new Error(`stats ${ref}/${period}: unexpected body shape`)
-  const out = []
-  for (const f of body) {
-    if (typeof f?.name !== "string") continue
-    const dates = f?.hits?.dates && typeof f.hits.dates === "object" ? f.hits.dates : null
-    if (!dates) continue
-    out.push({ name: f.name, dates })
-  }
-  return out
+  if (!Array.isArray(body)) throw new Error(`stats ${period}: unexpected body`)
+  return body
+    .filter((file) => typeof file?.name === "string" && file.hits?.dates && typeof file.hits.dates === "object")
+    .map((file) => ({ name: file.name, dates: file.hits.dates }))
 }
 
-/** Max-merge one ref's harvested SKILL.md day buckets into the ledger. */
-function mergeIntoLedger(ledger, ref, files) {
+/** Merges fetched SKILL.md buckets into the ledger's entries; true when any rose. */
+function merge(entries, files) {
   let changed = false
-  const refLedger = (ledger[ref] ??= {})
   for (const { name, dates } of files) {
     if (!SKILL_PATH_REGEX.test(name)) continue
-    const bucket = (refLedger[name] ??= {})
+    const bucket = (entries[name] ??= {})
     for (const [date, raw] of Object.entries(dates)) {
       const hits = Number(raw)
-      if (!Number.isFinite(hits) || hits < 0) continue
-      if (hits > (bucket[date] ?? 0)) {
-        bucket[date] = hits // replace/max — never accumulate (jsdelivr lag, see header)
+      if (Number.isFinite(hits) && hits > (bucket[date] ?? 0)) {
+        bucket[date] = hits
         changed = true
       }
     }
@@ -96,88 +54,40 @@ function mergeIntoLedger(ledger, ref, files) {
   return changed
 }
 
-/** Σ_ref Σ_{paths of skill id} Σ_date -> { id: total }. */
-function aggregate(ledger) {
+/** downloadCount by skill id. */
+function countBySkill(entries) {
   const counts = {}
-  for (const refLedger of Object.values(ledger)) {
-    for (const [p, buckets] of Object.entries(refLedger)) {
-      const m = p.match(SKILL_PATH_REGEX)
-      if (!m) continue
-      let sum = 0
-      for (const v of Object.values(buckets)) sum += Number(v) || 0
-      counts[m[1]] = (counts[m[1]] ?? 0) + sum
-    }
+  for (const [name, bucket] of Object.entries(entries)) {
+    const id = name.match(SKILL_PATH_REGEX)?.[1]
+    if (!id) continue
+    counts[id] = (counts[id] ?? 0) + Object.values(bucket).reduce((sum, hits) => sum + (Number(hits) || 0), 0)
   }
   return counts
 }
 
-function totalPaths(ledger) {
-  let n = 0
-  for (const refLedger of Object.values(ledger)) n += Object.keys(refLedger).length
-  return n
-}
-
-async function writeJson(p, data) {
-  await fs.mkdir(path.dirname(p), { recursive: true })
-  await fs.writeFile(p, JSON.stringify(data, null, 2) + "\n", "utf-8")
-}
+const writeJson = (file, data) => fs.writeFile(file, JSON.stringify(data, null, 2) + "\n", "utf-8")
 
 async function main() {
-  // Catalog: missing = nothing to do (branch not built yet). Present-but-corrupt
-  // = throw (don't silently skip a real catalog).
-  let catalog
-  try {
-    catalog = JSON.parse(await fs.readFile(CATALOG_PATH, "utf-8"))
-  } catch (err) {
-    if (err.code === "ENOENT") {
-      console.error(`No catalog at ${CATALOG_PATH} — nothing to refresh.`)
-      process.exit(0)
-    }
-    throw err
+  // Both must be there and readable: rebuilt without the ledger, every count would fall to what jsdelivr still
+  // reports, and the ledger written back would lose the rest for good.
+  const catalog = JSON.parse(await fs.readFile(CATALOG_PATH, "utf-8"))
+  const ledger = JSON.parse(await fs.readFile(LEDGER_PATH, "utf-8"))
+  const entries = ledger[BRANCH]
+  if (!entries || typeof entries !== "object" || Object.keys(entries).length === 0) {
+    throw new Error(`the ledger has no ${BRANCH} entries`)
   }
 
-  // Ledger: absent = cold start (OK). Present-but-corrupt = ABORT — never fall
-  // back to {} or the write below would wipe every accumulated count.
-  let ledger = {}
-  try {
-    const text = await fs.readFile(HISTORY_PATH, "utf-8")
-    ledger = JSON.parse(text)
-    if (!ledger || typeof ledger !== "object" || Array.isArray(ledger)) {
-      throw new Error("ledger root is not an object")
-    }
-  } catch (err) {
-    if (err.code === "ENOENT") {
-      ledger = {} // first run on this branch
-    } else {
-      console.error(`stats-history.json present but unreadable (${err.message}). Refusing to overwrite — aborting.`)
-      process.exit(2)
-    }
-  }
-
-  // Best-effort harvest: each (ref, period) independently. jsdelivr being down for
-  // some/all queries is tolerated — we still rebuild from the existing ledger.
+  // jsdelivr being unreachable is no failure: the counts are rebuilt from the ledger as it is.
   let ledgerChanged = false
-  for (const ref of QUERY_REFS) {
-    for (const period of PERIODS) {
-      try {
-        const files = await fetchFiles(ref, period)
-        if (mergeIntoLedger(ledger, ref, files)) ledgerChanged = true
-      } catch (err) {
-        console.warn(`Stats fetch failed (non-fatal): ${err.message}. Continuing.`)
-      }
+  for (const period of PERIODS) {
+    try {
+      if (merge(entries, await fetchFiles(period))) ledgerChanged = true
+    } catch (err) {
+      console.warn(`Stats fetch failed (non-fatal): ${err.message}`)
     }
   }
 
-  // Refuse to zero out: no ledger data at all (cold start AND every fetch failed)
-  // -> exit non-zero so publish aborts rather than deploying downloadCount=0.
-  if (totalPaths(ledger) === 0) {
-    console.error("No stats data and no history — refusing to write zeroed downloadCount.")
-    process.exit(1)
-  }
-
-  // Rebuild downloadCount from the FULL ledger (the source of truth), not from
-  // this tick's API response.
-  const counts = aggregate(ledger)
+  const counts = countBySkill(entries)
   let catalogChanged = false
   for (const skill of catalog.skills) {
     const next = counts[skill.id] ?? 0
@@ -187,10 +97,9 @@ async function main() {
     }
   }
 
-  // Observability guardrail (design §12): on the tiny `catalog` branch every
-  // catalog skill should resolve to a ledger entry. A miss is an early warning
-  // (saturation, or a skill whose SKILL.md was never captured).
-  const missing = catalog.skills.filter((s) => counts[s.id] === undefined).map((s) => s.id)
+  // Every skill in the catalog should have ledger entries; one without is installed by no one yet, or its SKILL.md
+  // hits were never captured.
+  const missing = catalog.skills.filter((skill) => counts[skill.id] === undefined).map((skill) => skill.id)
   console.log(
     `Stats: ${catalog.skills.length} skill(s), ${catalog.skills.length - missing.length} located` +
       (missing.length ? ` — MISSING: ${missing.join(", ")}` : ""),
@@ -205,14 +114,14 @@ async function main() {
   }
 
   if (ledgerChanged) {
-    await writeJson(HISTORY_PATH, ledger)
-    console.log(`Updated ledger (${totalPaths(ledger)} path(s) tracked).`)
+    await writeJson(LEDGER_PATH, ledger)
+    console.log(`Updated ledger (${Object.keys(entries).length} path(s) tracked).`)
   } else {
     console.log("No ledger changes — stats-history.json unchanged.")
   }
 }
 
 main().catch((err) => {
-  console.error("aggregate-stats.mjs crashed:", err)
-  process.exit(2)
+  console.error("aggregate-stats.mjs failed:", err.message)
+  process.exit(1)
 })

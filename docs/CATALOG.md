@@ -81,7 +81,7 @@ contributions/<id>/
 | `fallbackRefs` | 每个分支在 GitHub raw 上的地址 |
 | `skills` | 技能列表 |
 
-每个技能包含 `id`、`displayName`、`version`、`description`、`tags`、`author`、`license`、`deprecated`、`sourceUrl`(有时)、`size`、`fileCount`、`downloadCount`,以及 `packageFiles`。`packageFiles` 中每一项是 `{ source, dest, ref }`:文件在 `refs[ref] + "/" + source`(或 `fallbackRefs`),装到技能文件夹里的 `dest`。
+每个技能包含 `id`、`displayName`、`version`、`description`、`tags`、`author`、`license`、`deprecated`、`sourceUrl`(有时)、`size`(全部文件的字节数)、`downloadCount`,以及 `packageFiles`。`packageFiles` 中每一项是 `{ source, dest, ref }`:文件在 `refs[ref] + "/" + source`(或 `fallbackRefs`),装到技能文件夹里的 `dest`。
 
 ## 5. 下载量
 
@@ -94,8 +94,10 @@ contributions/<id>/
 `refresh-stats.yml` 每小时运行一次 `aggregate-stats.mjs`,发布时也运行一次:
 
 1. 查询 jsDelivr 统计接口里 `catalog` 分支 `day` 与 `year` 两个窗口的文件,取出 `SKILL.md` 逐日的命中数。
-2. 并进账本 `stats-history.json`,结构是「分支 → 路径 → 日期 → 命中数」。同一天取较大的数,不累加:jsDelivr 的数据约滞后两天,最近几天的数还会上涨。
+2. 并进账本 `stats-history.json`,结构是「分支 → 路径 → 日期 → 命中数」。同一天取较大的数,不累加:jsDelivr 的数据约滞后两天,最近几天的数还会上涨。旧版客户端经已退役的 `release` 分支的下载,折算后记在各技能当时的 `SKILL.md` 路径下、日期为 `seed` 的一格里,统计不会改写它。
 3. 把账本里属于一个技能的全部路径、全部日期相加,写回它的 `downloadCount`。
+
+账本不存在、读不出或是空的,脚本报错退出,不写任何文件:没有账本而照常写回,以前的计数就丢了。
 
 统计接口每次只返回命中最多的 100 个文件,所以 `catalog` 分支上只放 `SKILL.md`。技能更新后,新旧版本的计数在账本里相加。
 

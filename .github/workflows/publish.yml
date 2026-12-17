@@ -54,8 +54,8 @@ jobs:
         run: git show origin/catalog:store/stats-history.json > dist/catalog/store/stats-history.json
 
       # Fill downloadCount from the ledger + a fresh harvest. FAIL-FAST: a
-      # non-zero exit (no data at all, or a corrupt ledger) aborts the whole
-      # publish rather than deploying a downloadCount=0 catalog.
+      # non-zero exit (a missing, corrupt or empty ledger) aborts the whole
+      # publish rather than deploying a catalog that has lost counts.
       - name: Refresh download counts
         run: CATALOG_PATH=dist/catalog/store/catalog.json node scripts/aggregate-stats.mjs
 

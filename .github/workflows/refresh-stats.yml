@@ -4,9 +4,6 @@ name: Refresh download counts
 # updates downloadCount in the CATALOG branch's store/catalog.json. The catalog
 # (and its stats-history.json ledger) live on the `catalog` branch; the
 # aggregator is fetched from main (the catalog branch has no scripts/ dir).
-#
-# Note: the `catalog` branch is created by the first publish. Until that runs,
-# this cron's checkout will fail (harmless — it just retries next hour).
 
 on:
   schedule:

@@ -4,10 +4,10 @@
 //
 // Per-skill rules:
 //   1. Directory id matches [a-z][a-z0-9-]*[a-z0-9] (URL-safe slug).
-//   2. manifest/README.md exists and is non-empty.
-//   3. manifest/meta.json exists, is valid JSON, and passes the meta schema.
-//   4. skill/SKILL.md exists.
-//   5. skill/SKILL.md frontmatter has `name` equal to the id and a non-empty `description`.
+//   2. manifest/meta.json exists, is valid JSON, and passes the meta schema.
+//   3. manifest/README.md is non-empty, or meta.json has a sourceUrl.
+//   4. skill/SKILL.md exists, its frontmatter has `name` equal to the id and a non-empty `description`.
+//   5. The display name (meta.displayName, otherwise the id) is at most 30 characters.
 //   6. A skill whose files changed has a higher version than the published one (docs/CATALOG.md 2.4).
 
 import { promises as fs } from "node:fs"
@@ -54,7 +54,7 @@ function semverGt(a, b) {
 /**
  * Read the published catalog from the catalog branch: id -> { version, sources }. `sources` are the
  * content-hashed published paths, so they differ exactly when a file was added, removed, renamed or
- * changed. Empty when the catalog branch has not been fetched.
+ * changed.
  */
 function loadPublished() {
   let text
@@ -64,8 +64,7 @@ function loadPublished() {
       encoding: "utf-8",
     })
   } catch {
-    console.warn("Warning: origin/catalog not fetched; skipping the version check.")
-    return new Map()
+    throw new Error("origin/catalog is not fetched; run `git fetch origin catalog` first")
   }
   const out = new Map()
   for (const s of JSON.parse(text).skills ?? []) {
@@ -117,19 +116,14 @@ function validateMeta(meta, errors, prefix) {
     errors.push(`${prefix} field deprecated must be a boolean if present`)
   }
 
-  // displayName is OPTIONAL. When present, build-store.mjs uses it as the
-  // catalog's UI-facing name in place of SKILL.md frontmatter.name. This
-  // lets the LLM trigger label (frontmatter.name, often verbose) and the
-  // UI card title (short, scannable) diverge when needed.
+  // displayName is optional: the catalog shows it in place of the id. Its length is checked in validateSkill, against
+  // the id as well when it is absent.
   if (meta.displayName !== undefined) {
     if (typeof meta.displayName !== "string") {
       errors.push(`${prefix} field displayName must be a string when present`)
     } else if (meta.displayName.trim() === "") {
       errors.push(`${prefix} field displayName must not be empty when present`)
     }
-    // Length is enforced cross-field in validateSkill below — the effective
-    // display name (displayName ?? frontmatter.name) is what actually ships
-    // to the UI, so the check belongs there.
   }
 
   // sourceUrl is OPTIONAL. When present it must be an http(s) URL. The client's
@@ -170,8 +164,8 @@ async function validateSkill(id, errors) {
     return
   }
 
-  // 1. meta.json (parsed first so the README check can consult sourceUrl;
-  //    hoisted out of try so step 4 can cross-check displayName)
+  // 2. meta.json (parsed first so the README check can consult sourceUrl;
+  //    hoisted out of try so step 5 can check displayName)
   let meta
   const metaPath = path.join(manifestDir, "meta.json")
   if (!(await exists(metaPath))) {
@@ -185,7 +179,7 @@ async function validateSkill(id, errors) {
     }
   }
 
-  // 2. README.md — required UNLESS meta.json supplies a sourceUrl. Every skill
+  // 3. README.md — required UNLESS meta.json supplies a sourceUrl. Every skill
   //    must have at least one human-facing info destination: a local README or
   //    a sourceUrl the client's "view details" link can point to.
   const hasSourceUrl = typeof meta?.sourceUrl === "string" && meta.sourceUrl.trim() !== ""
@@ -196,7 +190,7 @@ async function validateSkill(id, errors) {
     errors.push(`${prefix} must provide a non-empty manifest/README.md or a sourceUrl in meta.json`)
   }
 
-  // 3. SKILL.md
+  // 4. SKILL.md
   const skillMdPath = path.join(skillDir, "SKILL.md")
   const skillMd = await fs.readFile(skillMdPath, "utf-8").catch(() => undefined)
   if (skillMd === undefined) {
@@ -215,20 +209,11 @@ async function validateSkill(id, errors) {
     errors.push(`${prefix} skill/SKILL.md frontmatter.description must be a non-empty string`)
   }
 
-  // 4. Cross-field: effective display name (what actually ships to catalog
-  //    and renders in UI cards) must stay short enough to display cleanly.
-  //    Mirror the resolution rule in build-store.mjs: meta.displayName wins
-  //    when present, otherwise SKILL.md frontmatter.name.
+  // 5. The display name, as build-store.mjs resolves it: meta.displayName, otherwise frontmatter.name, which is the id.
   const DISPLAY_NAME_MAX = 30
-  const metaDisplayName = typeof meta?.displayName === "string" ? meta.displayName.trim() : ""
-  const frontmatterName = typeof fm.data.name === "string" ? fm.data.name.trim() : ""
-  const effectiveDisplayName = metaDisplayName || frontmatterName
-  if (effectiveDisplayName.length > DISPLAY_NAME_MAX) {
-    const source = metaDisplayName ? "manifest/meta.json displayName" : "SKILL.md frontmatter.name"
-    errors.push(
-      `${prefix} effective display name too long (${effectiveDisplayName.length} chars > ${DISPLAY_NAME_MAX}). ` +
-        `Shorten ${source}, or — if frontmatter.name needs to stay verbose for LLM matching — add a short "displayName" in manifest/meta.json.`,
-    )
+  const displayName = (typeof meta?.displayName === "string" ? meta.displayName.trim() : "") || id
+  if (displayName.length > DISPLAY_NAME_MAX) {
+    errors.push(`${prefix} display name "${displayName}" is longer than ${DISPLAY_NAME_MAX} characters; set a shorter displayName in manifest/meta.json`)
   }
 }
 
