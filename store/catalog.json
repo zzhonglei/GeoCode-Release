@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 3,
-  "generatedAt": "2026-12-17T17:15:09.061Z",
-  "refs": {
-    "catalog": "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@catalog",
-    "assets": "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@0a5b0ecef55c840b1b97140c9e4d949c8072ad61"
-  },
-  "fallbackRefs": {
-    "catalog": "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/catalog",
-    "assets": "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/assets"
+  "schemaVersion": 4,
+  "generatedAt": "2026-12-17T18:39:59.569Z",
+  "bases": {
+    "catalog": [
+      "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@catalog",
+      "https://gcore.jsdelivr.net/gh/zzhonglei/GeoCode-Release@catalog",
+      "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/catalog"
+    ],
+    "assets": [
+      "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/0a5b0ecef55c840b1b97140c9e4d949c8072ad61",
+      "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@0a5b0ecef55c840b1b97140c9e4d949c8072ad61",
+      "https://gcore.jsdelivr.net/gh/zzhonglei/GeoCode-Release@0a5b0ecef55c840b1b97140c9e4d949c8072ad61"
+    ]
   },
   "skills": [
     {
@@ -922,5 +926,5 @@
       ]
     }
   ],
-  "lastStatsAt": "2026-12-17T17:15:09.812Z"
+  "lastStatsAt": "2026-12-17T18:40:00.040Z"
 }
