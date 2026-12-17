@@ -75,10 +75,10 @@ jobs:
           commit-message: "chore: assets from ${{ github.sha }}"
 
       # jsdelivr can take hours to see a new commit of a branch, so the catalog names
-      # the assets on jsdelivr by the commit just deployed, which it serves at once.
+      # the assets by the commit just deployed, which every source serves at once.
       # The catalog branch keeps its name: SKILL.md downloads are counted on it
       # (docs/CATALOG.md 1).
-      - name: Pin the catalog's assets ref to the deployed commit
+      - name: Pin the catalog's assets bases to the deployed commit
         run: |
           sha=$(git ls-remote origin assets | awk '{print $1}')
           test -n "$sha"
@@ -86,7 +86,7 @@ jobs:
             const fs = require("fs")
             const file = "dist/catalog/store/catalog.json"
             const catalog = JSON.parse(fs.readFileSync(file, "utf8"))
-            catalog.refs.assets = catalog.refs.assets.replace(/@assets$/, `@${process.argv[1]}`)
+            catalog.bases.assets = catalog.bases.assets.map((base) => base.replace(/([@/])assets$/, (_, sep) => sep + process.argv[1]))
             fs.writeFileSync(file, JSON.stringify(catalog, null, 2) + "\n")
           ' "$sha"
 

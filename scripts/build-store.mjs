@@ -25,29 +25,31 @@ import {
 } from "./util.mjs"
 
 // ----------------------------------------------------------------------------
-// Config — branch names are the contract identifier (catalog refs, workflow
+// Config — branch names are the contract identifier (catalog bases, workflow
 // deploy targets, stats query URLs all derive from these). Change here only.
 // ----------------------------------------------------------------------------
 const REPO = "zzhonglei/GeoCode-Release"
 const CATALOG_BRANCH = "catalog" // stats surface + catalog index (only SKILL.md)
 const ASSETS_BRANCH = "assets" // bulk skill files (everything except SKILL.md)
 
-const SCHEMA_VERSION = 3
+const SCHEMA_VERSION = 4
 
 const DIST_DIR = path.join(REPO_ROOT, "dist")
 const DIST_CATALOG = path.join(DIST_DIR, "catalog")
 const DIST_ASSETS = path.join(DIST_DIR, "assets")
 
-// Download bases written into the catalog: a file is at `refs[file.ref] + "/" + file.source`
-// (jsdelivr), or at `fallbackRefs[file.ref] + "/" + file.source` (GitHub raw). publish.yml then
-// pins `refs.assets` to the commit it deploys (docs/CATALOG.md 1).
-const REFS = {
-  catalog: `https://cdn.jsdelivr.net/gh/${REPO}@${CATALOG_BRANCH}`,
-  assets: `https://cdn.jsdelivr.net/gh/${REPO}@${ASSETS_BRANCH}`,
-}
-const FALLBACK_REFS = {
-  catalog: `https://raw.githubusercontent.com/${REPO}/${CATALOG_BRANCH}`,
-  assets: `https://raw.githubusercontent.com/${REPO}/${ASSETS_BRANCH}`,
+// Where each branch's files are downloaded from, tried in this order: a file is at
+// `base + "/" + file.source` for a base in `bases[file.ref]`. SKILL.md starts on jsdelivr, where
+// its downloads are counted; the other files start on GitHub raw, faster, and are not counted
+// anywhere. gcore.jsdelivr.net, served by Cloudflare, reaches networks in mainland China that
+// cut off cdn.jsdelivr.net and GitHub raw. GeoCode's skill store fetches the catalog from the
+// catalog branch's bases in the same order (desktop/packages/web/server/geocode/skill-store.ts,
+// CATALOG_URLS). publish.yml then pins the assets' bases to the commit it deploys.
+const jsdelivr = (host, ref) => `https://${host}.jsdelivr.net/gh/${REPO}@${ref}`
+const raw = (ref) => `https://raw.githubusercontent.com/${REPO}/${ref}`
+const BASES = {
+  catalog: [jsdelivr("cdn", CATALOG_BRANCH), jsdelivr("gcore", CATALOG_BRANCH), raw(CATALOG_BRANCH)],
+  assets: [raw(ASSETS_BRANCH), jsdelivr("cdn", ASSETS_BRANCH), jsdelivr("gcore", ASSETS_BRANCH)],
 }
 
 // ----------------------------------------------------------------------------
@@ -143,8 +145,7 @@ async function main() {
   await writeJson(path.join(DIST_CATALOG, "store", "catalog.json"), {
     schemaVersion: SCHEMA_VERSION,
     generatedAt,
-    refs: REFS,
-    fallbackRefs: FALLBACK_REFS,
+    bases: BASES,
     skills,
   })
 

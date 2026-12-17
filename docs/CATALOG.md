@@ -10,11 +10,11 @@
 | `catalog` | 只由 CI 写 | 目录 `store/catalog.json`、统计账本 `store/stats-history.json`,以及每个技能的 `SKILL.md` |
 | `assets` | 只由 CI 写 | 技能中 `SKILL.md` 以外的全部文件 |
 
-文件经 jsDelivr 与 GitHub raw 分发。`SKILL.md` 单独放在 `catalog` 分支是为了统计,见第 5 节。
+文件经 jsDelivr 与 GitHub raw 分发,每个分支先从哪里下载写在目录里(第 4 节)。`SKILL.md` 单独放在 `catalog` 分支是为了统计,见第 5 节。
 
-jsDelivr 有时要几个小时到半天才认到一个分支的新提交。所以目录在 jsDelivr 上指向 `assets` 时用发布时的提交号,一发布就取得到;`catalog` 照用分支名,因为下载量按它统计(第 5 节)。
+jsDelivr 有时要几个小时到半天才认到一个分支的新提交。所以目录指向 `assets` 时用发布时的提交号,一发布就取得到;`catalog` 照用分支名,因为下载量按它统计(第 5 节)。
 
-jsDelivr 不分发超过 50 MB 的包(GitHub 上一个分支或提交的全部文件)与超过 20 MB 的单个文件。`assets` 分支只增不删,数据文件每改一次就多存一份,要留意它的大小。
+jsDelivr 不分发超过 50 MB 的包(GitHub 上一个分支或提交的全部文件)与超过 20 MB 的单个文件。`assets` 分支只增不删,数据文件每改一次就多存一份,要留意它的大小:超过之后它只剩 GitHub raw 一个来源,中国大陆一些连不上 raw 的网络就装不上技能,下载量则不受影响。
 
 ## 2. 技能包
 
@@ -62,7 +62,7 @@ contributions/<id>/
 1. 校验全部技能(`validate-skill.mjs`,PR 上由 `validate.yml` 运行同一个脚本)。
 2. 构建两个分支的内容(`build-store.mjs`)。
 3. 从 `catalog` 分支取回账本,刷新下载量(`aggregate-stats.mjs`)。
-4. 先部署 `assets`,把目录里 `assets` 在 jsDelivr 上的地址固定到刚部署的提交,再部署 `catalog`,然后清掉 jsDelivr 缓存的 `catalog.json`。
+4. 先部署 `assets`,把目录里 `assets` 的地址固定到刚部署的提交,再部署 `catalog`,然后清掉 jsDelivr 缓存的 `catalog.json`。
 
 两个分支只增不删:文件名带内容哈希,旧版本的文件一直保留,只有 `catalog.json` 与 `stats-history.json` 被覆盖。
 
@@ -74,14 +74,15 @@ contributions/<id>/
 
 | 字段 | 说明 |
 |---|---|
-| `schemaVersion` | 目录格式的版本,现在是 `3` |
+| `schemaVersion` | 目录格式的版本,现在是 `4` |
 | `generatedAt` | 构建时间 |
 | `lastStatsAt` | 下载量最近一次变化的时间 |
-| `refs` | 每个分支在 jsDelivr 上的地址,`assets` 用发布时的提交号(第 1 节) |
-| `fallbackRefs` | 每个分支在 GitHub raw 上的地址 |
+| `bases` | 每个分支的下载地址,按尝试的先后排列;`assets` 的地址用发布时的提交号(第 1 节) |
 | `skills` | 技能列表 |
 
-每个技能包含 `id`、`displayName`、`version`、`description`、`tags`、`author`、`license`、`deprecated`、`sourceUrl`(有时)、`size`(全部文件的字节数)、`downloadCount`,以及 `packageFiles`。`packageFiles` 中每一项是 `{ source, dest, ref }`:文件在 `refs[ref] + "/" + source`(或 `fallbackRefs`),装到技能文件夹里的 `dest`。
+每个技能包含 `id`、`displayName`、`version`、`description`、`tags`、`author`、`license`、`deprecated`、`sourceUrl`(有时)、`size`(全部文件的字节数)、`downloadCount`,以及 `packageFiles`。`packageFiles` 中每一项是 `{ source, dest, ref }`:文件的地址是 `bases[ref]` 中的一个地址加上 `"/" + source`,装到技能文件夹里的 `dest`。客户端按 `bases[ref]` 的顺序下载,取不到或内容与文件名中的哈希不符就换下一个地址。
+
+`bases` 的顺序:`catalog` 分支先 jsDelivr,`SKILL.md` 在那里下载才计数(第 5 节);`assets` 分支先 GitHub raw,它通常更快,这些文件在哪里下载都不计数。jsDelivr 列两个域名:`cdn.jsdelivr.net` 之外,`gcore.jsdelivr.net` 经 Cloudflare 分发,中国大陆一些连不上 `cdn.jsdelivr.net` 与 GitHub raw 的网络能连上它。GeoCode 取目录时按同样的顺序,写在它的 `desktop/packages/web/server/geocode/skill-store.ts`(`CATALOG_URLS`)。
 
 ## 5. 下载量
 
@@ -107,5 +108,5 @@ contributions/<id>/
 2. `catalog` 分支上除目录与账本外只放 `SKILL.md`。
 3. 技能 id 不改名。
 4. 账本只合并、不重写,不删除 `catalog` 分支。
-5. `refs.catalog` 用分支名:统计只查询 `@catalog`,经其他地址下载的不在其内。
+5. `bases.catalog` 以 jsDelivr 打头,其中 jsDelivr 的地址用分支名:客户端照这个顺序下载 `SKILL.md`,统计只查询 `@catalog`,经其他地址下载的不在其内。
 6. 仓库不改名、不换账号:统计接口的地址含仓库的完整名字。
