@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-17T15:56:03.165Z",
+  "generatedAt": "2026-12-17T17:15:09.061Z",
   "refs": {
     "catalog": "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@catalog",
     "assets": "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@0a5b0ecef55c840b1b97140c9e4d949c8072ad61"
@@ -26,7 +26,6 @@
       "license": "MIT",
       "deprecated": false,
       "size": 18820846,
-      "fileCount": 4,
       "downloadCount": 245,
       "packageFiles": [
         {
@@ -67,7 +66,6 @@
       "license": "MIT",
       "deprecated": false,
       "size": 11164,
-      "fileCount": 1,
       "downloadCount": 162,
       "packageFiles": [
         {
@@ -93,7 +91,6 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
       "size": 1121053,
-      "fileCount": 60,
       "downloadCount": 245,
       "packageFiles": [
         {
@@ -412,7 +409,6 @@
       "license": "MIT",
       "deprecated": false,
       "size": 62085,
-      "fileCount": 5,
       "downloadCount": 264,
       "packageFiles": [
         {
@@ -458,7 +454,6 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
       "size": 57540,
-      "fileCount": 11,
       "downloadCount": 182,
       "packageFiles": [
         {
@@ -533,7 +528,6 @@
       "license": "MIT",
       "deprecated": false,
       "size": 25812,
-      "fileCount": 2,
       "downloadCount": 255,
       "packageFiles": [
         {
@@ -563,7 +557,6 @@
       "license": "MIT",
       "deprecated": false,
       "size": 6846856,
-      "fileCount": 15,
       "downloadCount": 405,
       "packageFiles": [
         {
@@ -659,7 +652,6 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
       "size": 1093662,
-      "fileCount": 53,
       "downloadCount": 244,
       "packageFiles": [
         {
@@ -930,5 +922,5 @@
       ]
     }
   ],
-  "lastStatsAt": "2026-12-17T15:56:04.405Z"
+  "lastStatsAt": "2026-12-17T17:15:09.812Z"
 }
