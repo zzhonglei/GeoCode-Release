@@ -1,14 +1,10 @@
 name: Build and publish
 
 # On push to main, rebuild the catalog/assets trees and deploy them to their
-# branches. See docs/stats-two-branch-design.md.
+# branches. See docs/CATALOG.md 3.
 #
 #   catalog  <- dist/catalog  (catalog.json + stats-history.json + SKILL.md only; the stats surface)
 #   assets   <- dist/assets   (every non-SKILL.md file)
-#
-# The legacy `release` branch is RETIRED (frozen): it is no longer rebuilt or
-# deployed. Old clients keep reading its last-published state until its traffic
-# drops to ~0 and the branch can be deleted. See design doc §8 (P3).
 #
 # Content-hashed files deploy APPEND-ONLY (clean:false): old hashes are never
 # deleted, so a client holding a stale catalog can still fetch what it points at
@@ -77,6 +73,22 @@ jobs:
           folder: dist/assets
           clean: false
           commit-message: "chore: assets from ${{ github.sha }}"
+
+      # jsdelivr can take hours to see a new commit of a branch, so the catalog names
+      # the assets on jsdelivr by the commit just deployed, which it serves at once.
+      # The catalog branch keeps its name: SKILL.md downloads are counted on it
+      # (docs/CATALOG.md 1).
+      - name: Pin the catalog's assets ref to the deployed commit
+        run: |
+          sha=$(git ls-remote origin assets | awk '{print $1}')
+          test -n "$sha"
+          node -e '
+            const fs = require("fs")
+            const file = "dist/catalog/store/catalog.json"
+            const catalog = JSON.parse(fs.readFileSync(file, "utf8"))
+            catalog.refs.assets = catalog.refs.assets.replace(/@assets$/, `@${process.argv[1]}`)
+            fs.writeFileSync(file, JSON.stringify(catalog, null, 2) + "\n")
+          ' "$sha"
 
       - name: Deploy catalog branch (index + stats surface)
         uses: JamesIves/github-pages-deploy-action@v4

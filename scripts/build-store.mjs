@@ -39,7 +39,8 @@ const DIST_CATALOG = path.join(DIST_DIR, "catalog")
 const DIST_ASSETS = path.join(DIST_DIR, "assets")
 
 // Download bases written into the catalog: a file is at `refs[file.ref] + "/" + file.source`
-// (jsdelivr), or at `fallbackRefs[file.ref] + "/" + file.source` (GitHub raw).
+// (jsdelivr), or at `fallbackRefs[file.ref] + "/" + file.source` (GitHub raw). publish.yml then
+// pins `refs.assets` to the commit it deploys (docs/CATALOG.md 1).
 const REFS = {
   catalog: `https://cdn.jsdelivr.net/gh/${REPO}@${CATALOG_BRANCH}`,
   assets: `https://cdn.jsdelivr.net/gh/${REPO}@${ASSETS_BRANCH}`,

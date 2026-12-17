@@ -12,6 +12,8 @@
 
 文件经 jsDelivr 与 GitHub raw 分发。`SKILL.md` 单独放在 `catalog` 分支是为了统计,见第 5 节。
 
+jsDelivr 有时要几个小时到半天才认到一个分支的新提交。所以目录在 jsDelivr 上指向 `assets` 时用发布时的提交号,一发布就取得到;`catalog` 照用分支名,因为下载量按它统计(第 5 节)。
+
 ## 2. 技能包
 
 ### 2.1 结构
@@ -58,7 +60,7 @@ contributions/<id>/
 1. 校验全部技能(`validate-skill.mjs`,PR 上由 `validate.yml` 运行同一个脚本)。
 2. 构建两个分支的内容(`build-store.mjs`)。
 3. 从 `catalog` 分支取回账本,刷新下载量(`aggregate-stats.mjs`)。
-4. 先部署 `assets`,再部署 `catalog`,然后清掉 jsDelivr 缓存的 `catalog.json`。
+4. 先部署 `assets`,把目录里 `assets` 在 jsDelivr 上的地址固定到刚部署的提交,再部署 `catalog`,然后清掉 jsDelivr 缓存的 `catalog.json`。
 
 两个分支只增不删:文件名带内容哈希,旧版本的文件一直保留,只有 `catalog.json` 与 `stats-history.json` 被覆盖。
 
@@ -73,7 +75,7 @@ contributions/<id>/
 | `schemaVersion` | 目录格式的版本,现在是 `3` |
 | `generatedAt` | 构建时间 |
 | `lastStatsAt` | 下载量最近一次变化的时间 |
-| `refs` | 每个分支在 jsDelivr 上的地址 |
+| `refs` | 每个分支在 jsDelivr 上的地址,`assets` 用发布时的提交号(第 1 节) |
 | `fallbackRefs` | 每个分支在 GitHub raw 上的地址 |
 | `skills` | 技能列表 |
 
@@ -83,7 +85,7 @@ contributions/<id>/
 
 ### 5.1 计的是什么
 
-一个技能的下载量,是它各个版本的 `SKILL.md` 经 jsDelivr 从 `catalog` 分支被下载的次数之和。经 GitHub raw 下载的不计。
+一个技能的下载量,是它各个版本的 `SKILL.md` 经 jsDelivr 从 `catalog` 分支被下载的次数之和。经 GitHub raw 下载的不计。所以客户端应先从 jsDelivr 取目录,目录与其中的 `SKILL.md` 来自同一个分支,一起更新;从 GitHub raw 取到的目录可能比 jsDelivr 上的新,其中新版本的 `SKILL.md` 在 jsDelivr 上还没有,只能从 raw 下载。
 
 ### 5.2 怎样统计
 
@@ -101,4 +103,5 @@ contributions/<id>/
 2. `catalog` 分支上除目录与账本外只放 `SKILL.md`。
 3. 技能 id 不改名。
 4. 账本只合并、不重写,不删除 `catalog` 分支。
-5. 仓库不改名、不换账号:统计接口的地址含仓库的完整名字。
+5. `refs.catalog` 用分支名:统计只查询 `@catalog`,经其他地址下载的不在其内。
+6. 仓库不改名、不换账号:统计接口的地址含仓库的完整名字。
