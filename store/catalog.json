@@ -30,7 +30,7 @@
       "license": "MIT",
       "deprecated": false,
       "size": 18820846,
-      "downloadCount": 245,
+      "downloadCount": 249,
       "packageFiles": [
         {
           "source": "core/china-admin-boundaries/SKILL.f1778b8e.md",
@@ -70,7 +70,7 @@
       "license": "MIT",
       "deprecated": false,
       "size": 11164,
-      "downloadCount": 162,
+      "downloadCount": 165,
       "packageFiles": [
         {
           "source": "core/china-statistics-data/SKILL.9730863e.md",
@@ -95,7 +95,7 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
       "size": 1121053,
-      "downloadCount": 245,
+      "downloadCount": 248,
       "packageFiles": [
         {
           "source": "core/docx-reader/SKILL.acbda34b.md",
@@ -413,7 +413,7 @@
       "license": "MIT",
       "deprecated": false,
       "size": 62085,
-      "downloadCount": 264,
+      "downloadCount": 267,
       "packageFiles": [
         {
           "source": "core/gee-scripting/SKILL.d9a70d7b.md",
@@ -458,7 +458,7 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
       "size": 57540,
-      "downloadCount": 182,
+      "downloadCount": 185,
       "packageFiles": [
         {
           "source": "core/pdf/SKILL.f253fddd.md",
@@ -532,7 +532,7 @@
       "license": "MIT",
       "deprecated": false,
       "size": 25812,
-      "downloadCount": 255,
+      "downloadCount": 261,
       "packageFiles": [
         {
           "source": "core/projection-selection/SKILL.299bc567.md",
@@ -561,7 +561,7 @@
       "license": "MIT",
       "deprecated": false,
       "size": 6846856,
-      "downloadCount": 405,
+      "downloadCount": 408,
       "packageFiles": [
         {
           "source": "core/thematic-map/SKILL.c921ea95.md",
@@ -656,7 +656,7 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
       "size": 1093662,
-      "downloadCount": 244,
+      "downloadCount": 247,
       "packageFiles": [
         {
           "source": "core/xlsx/SKILL.5e202804.md",
@@ -926,5 +926,5 @@
       ]
     }
   ],
-  "lastStatsAt": "2026-12-17T18:40:00.040Z"
+  "lastStatsAt": "2026-12-18T05:09:36.069Z"
 }
