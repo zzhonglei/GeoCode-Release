@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-17T18:39:59.569Z",
+  "generatedAt": "2026-12-18T13:07:45.959Z",
   "bases": {
     "catalog": [
       "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@catalog",
@@ -8,9 +8,9 @@
       "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/catalog"
     ],
     "assets": [
-      "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/0a5b0ecef55c840b1b97140c9e4d949c8072ad61",
-      "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@0a5b0ecef55c840b1b97140c9e4d949c8072ad61",
-      "https://gcore.jsdelivr.net/gh/zzhonglei/GeoCode-Release@0a5b0ecef55c840b1b97140c9e4d949c8072ad61"
+      "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/b6f40ec78d09392d6e803c06af411e0c92ac03de",
+      "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@b6f40ec78d09392d6e803c06af411e0c92ac03de",
+      "https://gcore.jsdelivr.net/gh/zzhonglei/GeoCode-Release@b6f40ec78d09392d6e803c06af411e0c92ac03de"
     ]
   },
   "skills": [
@@ -80,320 +80,324 @@
       ]
     },
     {
-      "id": "docx-reader",
-      "displayName": "DOCX Skill",
-      "version": "0.2.1",
-      "description": "Create, read, edit, convert, and review Word/DOCX documents.",
+      "id": "docx",
+      "displayName": "DOCX",
+      "version": "1.0.0",
+      "description": "Create, read, edit and review Word documents, with tracked changes and comments.",
       "tags": [
         "docx",
         "word",
-        "document",
-        "editing"
+        "document"
       ],
-      "author": "K-Dense Inc.",
-      "license": "MIT",
+      "author": "Anthropic",
+      "license": "Apache-2.0",
       "deprecated": false,
-      "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
-      "size": 1121053,
+      "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/docx",
+      "size": 1166158,
       "downloadCount": 248,
       "packageFiles": [
         {
-          "source": "core/docx-reader/SKILL.acbda34b.md",
+          "source": "core/docx/LICENSE.58d1e17f.txt",
+          "dest": "LICENSE.txt",
+          "ref": "assets"
+        },
+        {
+          "source": "core/docx/SKILL.895d5aa6.md",
           "dest": "SKILL.md",
           "ref": "catalog"
         },
         {
-          "source": "core/docx-reader/scripts/__init__.01ba4719.py",
+          "source": "core/docx/scripts/__init__.01ba4719.py",
           "dest": "scripts/__init__.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/accept_changes.0c991d2b.py",
+          "source": "core/docx/scripts/accept_changes.0c991d2b.py",
           "dest": "scripts/accept_changes.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/comment.e86e4e17.py",
+          "source": "core/docx/scripts/comment.37d116e5.py",
           "dest": "scripts/comment.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/helpers/__init__.e3b0c442.py",
+          "source": "core/docx/scripts/merge_runs.3ab367fd.py",
+          "dest": "scripts/merge_runs.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/docx/scripts/office/helpers/__init__.5c456ffc.py",
           "dest": "scripts/office/helpers/__init__.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/helpers/merge_runs.7c40ed83.py",
-          "dest": "scripts/office/helpers/merge_runs.py",
+          "source": "core/docx/scripts/office/helpers/pptx_chart.aed734e9.py",
+          "dest": "scripts/office/helpers/pptx_chart.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/helpers/simplify_redlines.560cb559.py",
-          "dest": "scripts/office/helpers/simplify_redlines.py",
+          "source": "core/docx/scripts/office/helpers/pptx_slide.06fe0695.py",
+          "dest": "scripts/office/helpers/pptx_slide.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/pack.b1800987.py",
-          "dest": "scripts/office/pack.py",
+          "source": "core/docx/scripts/office/helpers/pptx_theme.ebb54c56.py",
+          "dest": "scripts/office/helpers/pptx_theme.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.41b93bd8.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.41b93bd8.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.3fd0586f.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.3fd0586f.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.29b254ee.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.29b254ee.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.5cb76dab.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.5cb76dab.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.5375417f.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.5375417f.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.5d389d42.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.5d389d42.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.b4532b6d.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.b4532b6d.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.bdad416b.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.bdad416b.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/pml.d173c3e5.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.d173c3e5.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.3c670910.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.3c670910.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.0b364451.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.0b364451.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.e2abacbb.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.e2abacbb.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.0ef4bb35.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.0ef4bb35.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.0d103b99.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.0d103b99.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.9c085407.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.9c085407.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.bc92e36c.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.bc92e36c.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.7b5b7413.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.7b5b7413.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.3213ef16.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.3213ef16.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.12264f3c.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.12264f3c.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/sml.beffeed5.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.beffeed5.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.f5ee623b.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.f5ee623b.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.585bedc1.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.585bedc1.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.133c9f64.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.133c9f64.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.6bdeb169.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.6bdeb169.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.475dcae1.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.475dcae1.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/wml.c2dd9f61.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.c2dd9f61.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ISO-IEC29500-4_2016/xml.a539aa2f.xsd",
+          "source": "core/docx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.a539aa2f.xsd",
           "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.9e0b7209.xsd",
+          "source": "core/docx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.9e0b7209.xsd",
           "dest": "scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.45195845.xsd",
+          "source": "core/docx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.45195845.xsd",
           "dest": "scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ecma/fouth-edition/opc-digSig.6de111e1.xsd",
+          "source": "core/docx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.6de111e1.xsd",
           "dest": "scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/ecma/fouth-edition/opc-relationships.f565adfe.xsd",
+          "source": "core/docx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.f565adfe.xsd",
           "dest": "scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/mce/mc.3a37e461.xsd",
+          "source": "core/docx/scripts/office/schemas/mce/mc.3a37e461.xsd",
           "dest": "scripts/office/schemas/mce/mc.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/microsoft/wml-2010.568b26ee.xsd",
+          "source": "core/docx/scripts/office/schemas/microsoft/wml-2010.568b26ee.xsd",
           "dest": "scripts/office/schemas/microsoft/wml-2010.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/microsoft/wml-2012.0fa75578.xsd",
+          "source": "core/docx/scripts/office/schemas/microsoft/wml-2012.0fa75578.xsd",
           "dest": "scripts/office/schemas/microsoft/wml-2012.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/microsoft/wml-2018.be0ff793.xsd",
+          "source": "core/docx/scripts/office/schemas/microsoft/wml-2018.be0ff793.xsd",
           "dest": "scripts/office/schemas/microsoft/wml-2018.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/microsoft/wml-cex-2018.fddc2b88.xsd",
+          "source": "core/docx/scripts/office/schemas/microsoft/wml-cex-2018.fddc2b88.xsd",
           "dest": "scripts/office/schemas/microsoft/wml-cex-2018.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/microsoft/wml-cid-2016.127ca209.xsd",
+          "source": "core/docx/scripts/office/schemas/microsoft/wml-cid-2016.127ca209.xsd",
           "dest": "scripts/office/schemas/microsoft/wml-cid-2016.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.842e7163.xsd",
+          "source": "core/docx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.842e7163.xsd",
           "dest": "scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/schemas/microsoft/wml-symex-2015.16f6f807.xsd",
+          "source": "core/docx/scripts/office/schemas/microsoft/wml-symex-2015.16f6f807.xsd",
           "dest": "scripts/office/schemas/microsoft/wml-symex-2015.xsd",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/soffice.a3e21840.py",
+          "source": "core/docx/scripts/office/soffice.bcfa2277.py",
           "dest": "scripts/office/soffice.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/unpack.83f69cec.py",
-          "dest": "scripts/office/unpack.py",
-          "ref": "assets"
-        },
-        {
-          "source": "core/docx-reader/scripts/office/validate.1aef24f8.py",
+          "source": "core/docx/scripts/office/validate.8c10ec61.py",
           "dest": "scripts/office/validate.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/validators/__init__.83e0f035.py",
+          "source": "core/docx/scripts/office/validators/__init__.83e0f035.py",
           "dest": "scripts/office/validators/__init__.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/validators/base.d6358b67.py",
+          "source": "core/docx/scripts/office/validators/base.6129ec6a.py",
           "dest": "scripts/office/validators/base.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/validators/docx.0ef04ce8.py",
+          "source": "core/docx/scripts/office/validators/docx.7b0f1a23.py",
           "dest": "scripts/office/validators/docx.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/validators/pptx.f937961e.py",
+          "source": "core/docx/scripts/office/validators/pptx.3a100ec5.py",
           "dest": "scripts/office/validators/pptx.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/office/validators/redlining.f4c33fdb.py",
+          "source": "core/docx/scripts/office/validators/redlining.f9c4455a.py",
           "dest": "scripts/office/validators/redlining.py",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/templates/comments.a08ba83e.xml",
+          "source": "core/docx/scripts/templates/comments.a08ba83e.xml",
           "dest": "scripts/templates/comments.xml",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/templates/commentsExtended.544eeecf.xml",
+          "source": "core/docx/scripts/templates/commentsExtended.544eeecf.xml",
           "dest": "scripts/templates/commentsExtended.xml",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/templates/commentsExtensible.bad10b32.xml",
+          "source": "core/docx/scripts/templates/commentsExtensible.bad10b32.xml",
           "dest": "scripts/templates/commentsExtensible.xml",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/templates/commentsIds.db20f961.xml",
+          "source": "core/docx/scripts/templates/commentsIds.db20f961.xml",
           "dest": "scripts/templates/commentsIds.xml",
           "ref": "assets"
         },
         {
-          "source": "core/docx-reader/scripts/templates/people.056f63aa.xml",
+          "source": "core/docx/scripts/templates/people.056f63aa.xml",
           "dest": "scripts/templates/people.xml",
           "ref": "assets"
         }
@@ -444,36 +448,40 @@
     },
     {
       "id": "pdf",
-      "displayName": "PDF Skill",
-      "version": "0.2.0",
-      "description": "Read, create, edit, merge, split, OCR, and fill PDF files.",
+      "displayName": "PDF",
+      "version": "1.0.0",
+      "description": "Read, create, merge, split and fill PDF files.",
       "tags": [
         "pdf",
         "document",
-        "forms",
-        "ocr"
+        "forms"
       ],
-      "author": "K-Dense Inc.",
-      "license": "MIT",
+      "author": "Anthropic",
+      "license": "Apache-2.0",
       "deprecated": false,
-      "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
-      "size": 57540,
+      "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/pdf",
+      "size": 68603,
       "downloadCount": 185,
       "packageFiles": [
         {
-          "source": "core/pdf/SKILL.f253fddd.md",
+          "source": "core/pdf/FORMS.d5df5757.md",
+          "dest": "FORMS.md",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pdf/LICENSE.58d1e17f.txt",
+          "dest": "LICENSE.txt",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pdf/REFERENCE.07af9a8f.md",
+          "dest": "REFERENCE.md",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pdf/SKILL.d1c7caf5.md",
           "dest": "SKILL.md",
           "ref": "catalog"
-        },
-        {
-          "source": "core/pdf/forms.d5df5757.md",
-          "dest": "forms.md",
-          "ref": "assets"
-        },
-        {
-          "source": "core/pdf/reference.03a5f964.md",
-          "dest": "reference.md",
-          "ref": "assets"
         },
         {
           "source": "core/pdf/scripts/check_bounding_boxes.0ced5224.py",
@@ -513,6 +521,315 @@
         {
           "source": "core/pdf/scripts/fill_pdf_form_with_annotations.8a56e063.py",
           "dest": "scripts/fill_pdf_form_with_annotations.py",
+          "ref": "assets"
+        }
+      ]
+    },
+    {
+      "id": "pptx",
+      "displayName": "PPTX",
+      "version": "1.0.0",
+      "description": "Read, edit and create PowerPoint decks.",
+      "tags": [
+        "pptx",
+        "powerpoint",
+        "presentation"
+      ],
+      "author": "Anthropic",
+      "license": "Apache-2.0",
+      "deprecated": false,
+      "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/pptx",
+      "size": 1199661,
+      "downloadCount": 0,
+      "packageFiles": [
+        {
+          "source": "core/pptx/LICENSE.58d1e17f.txt",
+          "dest": "LICENSE.txt",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/SKILL.598c981d.md",
+          "dest": "SKILL.md",
+          "ref": "catalog"
+        },
+        {
+          "source": "core/pptx/scripts/__init__.e3b0c442.py",
+          "dest": "scripts/__init__.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/add_slide.23a4c66a.py",
+          "dest": "scripts/add_slide.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/apply_theme.e440b33c.js",
+          "dest": "scripts/apply_theme.js",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/clean.5c808cd4.py",
+          "dest": "scripts/clean.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/helpers/__init__.5c456ffc.py",
+          "dest": "scripts/office/helpers/__init__.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/helpers/pptx_chart.aed734e9.py",
+          "dest": "scripts/office/helpers/pptx_chart.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/helpers/pptx_slide.06fe0695.py",
+          "dest": "scripts/office/helpers/pptx_slide.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/helpers/pptx_theme.ebb54c56.py",
+          "dest": "scripts/office/helpers/pptx_theme.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.41b93bd8.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.3fd0586f.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.29b254ee.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.5cb76dab.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.5375417f.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.5d389d42.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.b4532b6d.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.bdad416b.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.d173c3e5.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.3c670910.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.0b364451.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.e2abacbb.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.0ef4bb35.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.0d103b99.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.9c085407.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.bc92e36c.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.7b5b7413.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.3213ef16.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.12264f3c.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.beffeed5.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.f5ee623b.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.585bedc1.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.133c9f64.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.6bdeb169.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.475dcae1.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.c2dd9f61.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.a539aa2f.xsd",
+          "dest": "scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.9e0b7209.xsd",
+          "dest": "scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.45195845.xsd",
+          "dest": "scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.6de111e1.xsd",
+          "dest": "scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.f565adfe.xsd",
+          "dest": "scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/mce/mc.3a37e461.xsd",
+          "dest": "scripts/office/schemas/mce/mc.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/microsoft/wml-2010.568b26ee.xsd",
+          "dest": "scripts/office/schemas/microsoft/wml-2010.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/microsoft/wml-2012.0fa75578.xsd",
+          "dest": "scripts/office/schemas/microsoft/wml-2012.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/microsoft/wml-2018.be0ff793.xsd",
+          "dest": "scripts/office/schemas/microsoft/wml-2018.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/microsoft/wml-cex-2018.fddc2b88.xsd",
+          "dest": "scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/microsoft/wml-cid-2016.127ca209.xsd",
+          "dest": "scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.842e7163.xsd",
+          "dest": "scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/schemas/microsoft/wml-symex-2015.16f6f807.xsd",
+          "dest": "scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/soffice.bcfa2277.py",
+          "dest": "scripts/office/soffice.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/validate.8c10ec61.py",
+          "dest": "scripts/office/validate.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/validators/__init__.83e0f035.py",
+          "dest": "scripts/office/validators/__init__.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/validators/base.6129ec6a.py",
+          "dest": "scripts/office/validators/base.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/validators/docx.7b0f1a23.py",
+          "dest": "scripts/office/validators/docx.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/validators/pptx.3a100ec5.py",
+          "dest": "scripts/office/validators/pptx.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/office/validators/redlining.f9c4455a.py",
+          "dest": "scripts/office/validators/redlining.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/slide_text.0deab09d.py",
+          "dest": "scripts/slide_text.py",
+          "ref": "assets"
+        },
+        {
+          "source": "core/pptx/scripts/thumbnail.94ef83a8.py",
+          "dest": "scripts/thumbnail.py",
           "ref": "assets"
         }
       ]
@@ -643,44 +960,48 @@
     {
       "id": "xlsx",
       "displayName": "XLSX",
-      "version": "0.1.0",
-      "description": "Create, edit, analyze, and recalculate Excel workbooks.",
+      "version": "1.0.0",
+      "description": "Create, edit and analyze Excel workbooks.",
       "tags": [
         "xlsx",
         "excel",
-        "spreadsheet",
-        "workbook"
+        "spreadsheet"
       ],
-      "author": "K-Dense Inc.",
-      "license": "MIT",
+      "author": "Anthropic",
+      "license": "Apache-2.0",
       "deprecated": false,
-      "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills",
-      "size": 1093662,
+      "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+      "size": 1164621,
       "downloadCount": 247,
       "packageFiles": [
         {
-          "source": "core/xlsx/SKILL.5e202804.md",
+          "source": "core/xlsx/LICENSE.58d1e17f.txt",
+          "dest": "LICENSE.txt",
+          "ref": "assets"
+        },
+        {
+          "source": "core/xlsx/SKILL.f32b1c2b.md",
           "dest": "SKILL.md",
           "ref": "catalog"
         },
         {
-          "source": "core/xlsx/scripts/office/helpers/__init__.e3b0c442.py",
+          "source": "core/xlsx/scripts/office/helpers/__init__.5c456ffc.py",
           "dest": "scripts/office/helpers/__init__.py",
           "ref": "assets"
         },
         {
-          "source": "core/xlsx/scripts/office/helpers/merge_runs.7c40ed83.py",
-          "dest": "scripts/office/helpers/merge_runs.py",
+          "source": "core/xlsx/scripts/office/helpers/pptx_chart.aed734e9.py",
+          "dest": "scripts/office/helpers/pptx_chart.py",
           "ref": "assets"
         },
         {
-          "source": "core/xlsx/scripts/office/helpers/simplify_redlines.560cb559.py",
-          "dest": "scripts/office/helpers/simplify_redlines.py",
+          "source": "core/xlsx/scripts/office/helpers/pptx_slide.06fe0695.py",
+          "dest": "scripts/office/helpers/pptx_slide.py",
           "ref": "assets"
         },
         {
-          "source": "core/xlsx/scripts/office/pack.b1800987.py",
-          "dest": "scripts/office/pack.py",
+          "source": "core/xlsx/scripts/office/helpers/pptx_theme.ebb54c56.py",
+          "dest": "scripts/office/helpers/pptx_theme.py",
           "ref": "assets"
         },
         {
@@ -879,17 +1200,12 @@
           "ref": "assets"
         },
         {
-          "source": "core/xlsx/scripts/office/soffice.da3f87f7.py",
+          "source": "core/xlsx/scripts/office/soffice.bcfa2277.py",
           "dest": "scripts/office/soffice.py",
           "ref": "assets"
         },
         {
-          "source": "core/xlsx/scripts/office/unpack.83f69cec.py",
-          "dest": "scripts/office/unpack.py",
-          "ref": "assets"
-        },
-        {
-          "source": "core/xlsx/scripts/office/validate.1aef24f8.py",
+          "source": "core/xlsx/scripts/office/validate.8c10ec61.py",
           "dest": "scripts/office/validate.py",
           "ref": "assets"
         },
@@ -899,32 +1215,32 @@
           "ref": "assets"
         },
         {
-          "source": "core/xlsx/scripts/office/validators/base.d6358b67.py",
+          "source": "core/xlsx/scripts/office/validators/base.6129ec6a.py",
           "dest": "scripts/office/validators/base.py",
           "ref": "assets"
         },
         {
-          "source": "core/xlsx/scripts/office/validators/docx.0ef04ce8.py",
+          "source": "core/xlsx/scripts/office/validators/docx.7b0f1a23.py",
           "dest": "scripts/office/validators/docx.py",
           "ref": "assets"
         },
         {
-          "source": "core/xlsx/scripts/office/validators/pptx.f937961e.py",
+          "source": "core/xlsx/scripts/office/validators/pptx.3a100ec5.py",
           "dest": "scripts/office/validators/pptx.py",
           "ref": "assets"
         },
         {
-          "source": "core/xlsx/scripts/office/validators/redlining.f4c33fdb.py",
+          "source": "core/xlsx/scripts/office/validators/redlining.f9c4455a.py",
           "dest": "scripts/office/validators/redlining.py",
           "ref": "assets"
         },
         {
-          "source": "core/xlsx/scripts/recalc.e6a05896.py",
+          "source": "core/xlsx/scripts/recalc.7265aa4a.py",
           "dest": "scripts/recalc.py",
           "ref": "assets"
         }
       ]
     }
   ],
-  "lastStatsAt": "2026-12-18T05:09:36.069Z"
+  "lastStatsAt": "2026-12-18T13:07:46.566Z"
 }
