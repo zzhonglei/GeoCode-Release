@@ -106,7 +106,7 @@ contributions/<id>/
 
 1. `SKILL.md` 发布在 `catalog` 分支的 `core/<id>/SKILL.<哈希>.md`,`aggregate-stats.mjs` 按这个格式认出它。
 2. `catalog` 分支上除目录与账本外只放 `SKILL.md`。
-3. 技能 id 不改名。
+3. 技能 id 不改名;确需改名时,在 `aggregate-stats.mjs` 的 `RENAMED` 中登记旧 id,它的下载量计入新 id。
 4. 账本只合并、不重写,不删除 `catalog` 分支。
 5. `bases.catalog` 以 jsDelivr 打头,其中 jsDelivr 的地址用分支名:客户端照这个顺序下载 `SKILL.md`,统计只查询 `@catalog`,经其他地址下载的不在其内。
 6. 仓库不改名、不换账号:统计接口的地址含仓库的完整名字。

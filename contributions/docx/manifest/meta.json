@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "displayName": "DOCX",
+  "description": "Create, read, edit and review Word documents, with tracked changes and comments.",
+  "author": "Anthropic",
+  "tags": ["docx", "word", "document"],
+  "license": "Apache-2.0",
+  "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/docx"
+}

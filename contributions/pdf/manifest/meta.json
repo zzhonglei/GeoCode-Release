@@ -1,9 +1,9 @@
 {
-  "version": "0.2.0",
-  "displayName": "PDF Skill",
-  "description": "Read, create, edit, merge, split, OCR, and fill PDF files.",
-  "author": "K-Dense Inc.",
-  "tags": ["pdf", "document", "forms", "ocr"],
-  "license": "MIT",
-  "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills"
+  "version": "1.0.0",
+  "displayName": "PDF",
+  "description": "Read, create, merge, split and fill PDF files.",
+  "author": "Anthropic",
+  "tags": ["pdf", "document", "forms"],
+  "license": "Apache-2.0",
+  "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/pdf"
 }

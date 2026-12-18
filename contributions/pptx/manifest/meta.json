@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "displayName": "PPTX",
+  "description": "Read, edit and create PowerPoint decks.",
+  "author": "Anthropic",
+  "tags": ["pptx", "powerpoint", "presentation"],
+  "license": "Apache-2.0",
+  "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/pptx"
+}

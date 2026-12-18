@@ -1,9 +1,9 @@
 {
-  "version": "0.1.0",
+  "version": "1.0.0",
   "displayName": "XLSX",
-  "description": "Create, edit, analyze, and recalculate Excel workbooks.",
-  "author": "K-Dense Inc.",
-  "tags": ["xlsx", "excel", "spreadsheet", "workbook"],
-  "license": "MIT",
-  "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills"
+  "description": "Create, edit and analyze Excel workbooks.",
+  "author": "Anthropic",
+  "tags": ["xlsx", "excel", "spreadsheet"],
+  "license": "Apache-2.0",
+  "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/xlsx"
 }

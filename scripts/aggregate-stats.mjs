@@ -25,6 +25,9 @@ const LEDGER_PATH = path.join(path.dirname(CATALOG_PATH), "stats-history.json")
 
 const SKILL_PATH_REGEX = /^\/core\/([^/]+)\/SKILL\.[a-f0-9]+\.md$/
 
+// Skills published again under a new id: old id -> new id, the old id's downloads counting for the new one.
+const RENAMED = { "docx-reader": "docx" }
+
 /** The branch's files with hits in one period: [{ name, dates: { date: hits } }]. */
 async function fetchFiles(period) {
   const url = `https://data.jsdelivr.com/v1/stats/packages/gh/${REPO}@${BRANCH}/files?period=${period}&limit=100`
@@ -58,8 +61,9 @@ function merge(entries, files) {
 function countBySkill(entries) {
   const counts = {}
   for (const [name, bucket] of Object.entries(entries)) {
-    const id = name.match(SKILL_PATH_REGEX)?.[1]
-    if (!id) continue
+    const found = name.match(SKILL_PATH_REGEX)?.[1]
+    if (!found) continue
+    const id = RENAMED[found] ?? found
     counts[id] = (counts[id] ?? 0) + Object.values(bucket).reduce((sum, hits) => sum + (Number(hits) || 0), 0)
   }
   return counts
