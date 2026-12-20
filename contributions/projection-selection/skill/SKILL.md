@@ -1,205 +1,131 @@
 ---
 name: projection-selection
-description: "Select an appropriate projected coordinate system for geographic data analysis or cartographic tasks. Consult this skill when you need to determine which projection to use. Before using this skill, you MUST first identify the latitude/longitude extent of the study area, as key parameters — such as zone numbers, standard parallels, and central meridians — all depend on its location and extent. To obtain the precise extent, you can search for relevant reference materials or create a boundary vector file (e.g., .shp, .geojson) for the study area."
+description: "Guidance for choosing a projected coordinate reference system for measuring and mapping geographic data, following the projection conventions of China and of regions around the world. Use it whenever a task measures areas, lengths or distances, reprojects data or makes a map, even when no projection is mentioned, instead of falling back on EPSG:4326, Web Mercator or a single UTM zone."
 ---
 
-This skill is a built-in skill of GeoAgent. Please read all the following content carefully and strictly follow the guidelines during task execution.
+# Choosing a projection
 
-# Projection Coordinate System Selection Guide
+A wrong projection rarely raises an error: the numbers just come out quietly wrong. Measured on the ellipsoid, Sichuan covers 485,800 km². An Albers equal-area conic fitted to the province gives the same, Web Mercator gives a third more, and a single UTM zone stretched over all of China makes Xinjiang 13% too large.
 
-This skill provides a comprehensive knowledge framework for selecting projected coordinate systems, helping you make sound projection choices when faced with geographic data analysis or cartographic tasks.
+Three things decide a projection: what it has to keep for the task; the extent, shape and latitude of the area; and the conventions of the place and of the map's readers. Some places have conventions of their own; when the area includes any part of one of them, read its reference as well:
+
+| Area | Reference |
+| --- | --- |
+| China | `references/china.md` |
+| Japan | `references/japan.md` |
+| United States | `references/united-states.md` |
+| Canada | `references/canada.md` |
+| Europe | `references/europe.md` |
+| Australia | `references/australia.md` |
+
+## 1. Distortion: what a projection can keep
 
-> **Prerequisite:** You can only begin selecting a projection once the study area's latitude/longitude extent is known. Many projection parameters (such as UTM/Gauss-Krüger zone numbers, conic projection standard parallels, central meridians, etc.) depend on the specific location and extent of the study area — without this information, a correct projection choice cannot be made.
+Flattening the curved Earth onto a plane always distorts it, so every projection chooses what to keep:
 
----
+| Property | Keeps | Gives up | Used for |
+| --- | --- | --- | --- |
+| Conformal | angles and local shapes | area: regions far from the standard lines are enlarged | navigation, maps of wind and currents, surveying, topographic maps |
+| Equal-area | area everywhere | shape, which is sheared far from the standard lines | areas and densities, and maps of quantities by area such as land cover and population |
+| Equidistant | distances from one or two points, or along certain lines, but never between all points | some of both angle and area | distances from a centre, such as flight ranges and service areas |
+| Compromise | nothing exactly | a little of everything | general and reference maps of the world |
+
+- No projection can be both conformal and equal-area.
+- Scale is true on a projection's standard point or lines, and distortion grows with distance from them, which is why they are placed through the area of interest.
+- The scale factor k is a length on the map divided by the same length on the ellipsoid. It is 1 on the standard lines, and in a conformal projection areas scale by k². UTM has k = 0.9996 on its central meridian, so its two lines of true scale run about 180 km either side of it.
+- The smaller the area, the less the choice matters. Across a city, a projection centred on it keeps lengths and areas within about 0.01%, and the city's UTM zone within 0.1% for lengths and 0.2% for areas, most at the zone's edges. Across a continent or the world, the property decides whether the numbers are right.
+
+## 2. Projection families
+
+Projections are grouped by the surface the Earth is projected onto, which sets the pattern of distortion and the shape of area each family suits.
+
+### Cylindrical
+
+The Earth is projected onto a cylinder. In the normal aspect, meridians and parallels are straight lines at right angles, and distortion is least along the equator, or along two standard parallels, and grows toward the poles. A transverse cylinder touches a meridian instead and suits areas long from north to south; an oblique one follows any other great circle.
+
+| Projection | Property | Use | Code |
+| --- | --- | --- | --- |
+| Mercator | conformal | navigation, since a line of constant bearing is straight; areas grow 1.33 times at 30°, 2 times at 45° and 4 times at 60° | EPSG:3395 |
+| Web Mercator | nearly conformal | web map tiles only | EPSG:3857 |
+| Transverse Mercator | conformal | areas long from north to south; the basis of UTM, of China's Gauss-Krüger zones and of many national grids | one per zone or grid |
+| Oblique Mercator | conformal | areas long along an oblique line | one per area |
+| Cylindrical equal-area | equal-area | areas near the equator, global grids | EPSG:6933, ESRI:54034 |
+| Transverse cylindrical equal-area | equal-area | areas long from north to south | one per area |
+| Equirectangular (Plate Carrée) | equidistant along meridians | the look of longitude–latitude data drawn as they are; not for measuring | EPSG:4087 |
+
+UTM divides the world from 80°S to 84°N into 60 zones 6° wide, each a transverse Mercator; the zones around Norway and Svalbard are widened. Inside a zone, lengths are true to between −0.04% and +0.1%. The polar regions beyond take UPS, a polar stereographic: EPSG:5041 in the north and EPSG:5042 in the south.
+
+### Conic
+
+The Earth is projected onto a cone, usually cutting it along two standard parallels. Meridians are straight lines meeting at the cone's apex, parallels are concentric arcs, and distortion is least along and between the standard parallels. Conics suit mid-latitude areas wider from east to west: most countries and continents away from the tropics and the poles.
+
+| Projection | Property | Use | Ready-made CRSs |
+| --- | --- | --- | --- |
+| Albers equal-area conic | equal-area | areas, and maps of quantities by area | NAD83 / Conus Albers (EPSG:5070), GDA2020 / Australian Albers (EPSG:9473), Africa (ESRI:102022), South America (ESRI:102033), Asia North (ESRI:102025) |
+| Lambert conformal conic | conformal | aeronautical charts, weather maps and models, many national grids | LCC Europe (EPSG:3034), Asia (ESRI:102012) |
+| Equidistant conic | equidistant along meridians and the standard parallels | general maps of mid-latitude regions | none in common use |
+
+### Azimuthal
+
+The Earth is projected onto a plane touching it at one point. Directions from that centre are true, and distortion grows in rings around it, so azimuthal projections suit polar regions and roughly round areas.
+
+| Projection | Property | Use | Code |
+| --- | --- | --- | --- |
+| Stereographic | conformal | polar regions, as polar stereographic | Arctic: EPSG:3995, and NSIDC's sea ice grids EPSG:3413 (WGS 84) and EPSG:3411 (Hughes 1980, in older products); Antarctic: EPSG:3031, and NSIDC's EPSG:3976 and EPSG:3412 |
+| Lambert azimuthal equal-area | equal-area | areas around a centre, polar grids, continents | EPSG:6931 (north), EPSG:6932 (south), LAEA Europe (EPSG:3035) |
+| Azimuthal equidistant | distances and directions from the centre | ranges and routes from one place | centred on the place |
+| Gnomonic | neither | great circles drawn straight, showing shortest routes | centred on the area |
+| Orthographic | neither | the globe as seen from space | centred on the view |
+
+### World projections
+
+In pseudocylindrical projections parallels are straight but meridians curve toward the poles, spreading the world's distortion more evenly than a cylinder does; the Winkel tripel is built differently but serves the same maps.
+
+| Projection | Property | Use | Code |
+| --- | --- | --- | --- |
+| Equal Earth | equal-area | world maps of quantities by area | EPSG:8857; centred on the Pacific, EPSG:8859 |
+| Mollweide | equal-area | world maps of quantities, global data | ESRI:54009 |
+| Sinusoidal | equal-area | MODIS land products; strongly sheared toward the map's edges | ESRI:54008, on WGS 84; MODIS's is on a sphere of radius 6,371,007.181 m and has no EPSG code |
+| Robinson | compromise | general world maps | ESRI:54030 |
+| Winkel tripel | compromise | general world maps, as National Geographic's since 1998 | ESRI:54042 |
+| Natural Earth | compromise | general world maps | ESRI:54077 |
+
+## 3. How to choose
+
+1. The purpose picks the property. Areas, densities and maps of quantities by area need an equal-area projection, or measurement on the ellipsoid; directions and local shapes, such as of wind and currents, a conformal one. Distances over a small area are near enough true in a local zone; distances from one point need an azimuthal equidistant centred on it; distances over a large area hold in no projection, so they are measured on the ellipsoid instead. A general map takes a compromise or the local convention.
+2. The area picks the family and its centre: a cylinder near the equator, or turned to follow an area long from north to south; a cone at mid-latitudes; a plane at the poles or around a point. The standard point or lines go through the area, and the central meridian through its middle.
+3. The size of the area sets how much each weighs. In a small area the property hardly matters and conventions decide; over a continent or the world, the property decides.
+4. Conventions: a map of one country, or data delivered to its users, follows the country's official CRS where it has one, such as the British National Grid (EPSG:27700), since its readers and its other data expect it. On a map to be published, the convention generally comes before the projection the theme would favour; in an analysis, the measurement comes first.
+5. An analysis and its map can use different projections: measure in one that keeps what the measurement needs, then draw the result in one that suits the map.
+6. A projected CRS is built on a datum, and it should be the data's own, such as ETRS89 in Europe, NAD83 in North America or CGCS2000 in China: changing the datum moves the coordinates.
+
+## 4. Quick reference
+
+| Area | Equal-area | Conformal | General map |
+| --- | --- | --- | --- |
+| The world | Equal Earth (EPSG:8857), Mollweide (ESRI:54009) | Mercator (EPSG:3395), for navigation only | Robinson (ESRI:54030), Winkel tripel (ESRI:54042) |
+| Mid-latitudes, wider east to west | Albers equal-area conic | Lambert conformal conic | either |
+| Near the equator, wider east to west | cylindrical equal-area | Mercator | Mercator |
+| Longer north to south | transverse cylindrical equal-area | transverse Mercator | transverse Mercator |
+| Along an oblique line | | oblique Mercator | oblique Mercator |
+| Roughly round, or around a point | Lambert azimuthal equal-area | stereographic | azimuthal equidistant |
+| A polar region | Lambert azimuthal equal-area (EPSG:6931, EPSG:6932) | polar stereographic (EPSG:3995 or EPSG:3413, EPSG:3031) | polar stereographic |
+| A city or smaller | Lambert azimuthal equal-area centred on it; its UTM zone is within 0.2% | its UTM zone or national grid | its UTM zone or national grid |
+
+## 5. Parameters
+
+- Conic: the central meridian runs through the middle of the extent, and the two standard parallels lie one sixth of the latitude span inside its southern and northern edges, a rule of thumb that spreads the distortion evenly over the area. The latitude of origin only shifts the northings; the middle of the area will do. Each value is rounded to 0.5° or 1°, so the CRS is easy to name and reuse.
+- Azimuthal: centred on the middle of the area, or on the point that distances are measured from.
+- Transverse Mercator for an area of its own: the central meridian runs through the middle of the area.
+- UTM: the zone is floor((longitude + 180) / 6) + 1, with 180° in zone 60, and its central meridian 6 × zone − 183; the widened zones around Norway and Svalbard are exceptions. On WGS 84 the code is EPSG:326 followed by the zone in two digits north of the equator, and EPSG:327 south of it.
+
+## 6. Common mistakes
+
+- Measuring in degrees, in EPSG:4326 or another geographic CRS. A degree of longitude is 111 km at the equator and 56 km at 60°, so areas and distances in degrees mean nothing.
+- Taking areas from a raster in degrees by counting cells. Its cells shrink toward the poles, so each cell's area depends on its latitude.
+- Web Mercator for anything but web tiles: its areas are a third too large at 30° and four times too large at 60°.
+- One UTM or Gauss-Krüger zone stretched over a large area. Distortion grows fast outside the zone's band: China's provinces measured in a single UTM zone come out up to 13% too large.
+- Reprojecting a raster to suit vector data. Reprojection resamples a raster and changes its values and cells; for zonal statistics and overlays, the vectors go to the raster's CRS instead.
+- A projection centred away from an area across the 180° meridian, such as the Pacific, eastern Russia or Fiji, which splits the area in two. The central meridian goes inside the area, as in Equal Earth's Pacific version, EPSG:8859.
+- Taking MODIS's sinusoidal grid for ESRI:54008, which is on WGS 84 rather than MODIS's sphere: at 30°N, points come out about 17 km off.
+- Mixing datums. Coordinates move by about a metre or two between WGS 84 and modern regional datums such as ETRS89 and NAD83, and by tens to hundreds of metres for older ones such as NAD27.
 
-## I. Distortion Properties of Projections
-
-This is the **first decision dimension** for projection selection — what geometric property does your task need to preserve?
-
-### Four Types of Distortion
-
-| Distortion Property | What It Preserves                            | What It Sacrifices                                                             | Typical Use Cases                                                                                                |
-| ------------------- | -------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| **Conformal**       | Local shapes and angles                      | Area distortion (high-latitude regions are enlarged)                           | Navigation, weather maps, ocean current maps, wind field maps, any direction-critical scenario                   |
-| **Equal-area**      | Correct area proportions for any region      | Shape distortion (regions far from standard lines are compressed or stretched) | Population density, land use, precipitation distribution, any statistical thematic map requiring area comparison |
-| **Equidistant**     | Distances from a given point or line         | Both angles and areas are distorted                                            | Distance analysis from a city, communication coverage, airline distance maps                                     |
-| **Compromise**      | Nothing strictly, but overall visual balance | All properties have slight distortion                                          | General-purpose display maps, educational maps, world maps in publications                                       |
-
-### Key Principles of Distortion
-
-1. **Conformal and equal-area are mutually exclusive** — A projection cannot be both conformal and equal-area simultaneously; this is a mathematically proven theorem.
-2. **Distortion increases with distance** — The farther from where the projection surface is tangent/secant to the sphere (standard lines), the greater the distortion.
-3. **Negligible at small scales** — When the mapping area is sufficiently small (e.g., a single city), differences between projections are negligible.
-
----
-
-## II. Projection Families and Applicable Ranges
-
-This is the **second decision dimension** for projection selection — how large is your map's coverage, what shape is the region, and at what latitude is it located?
-
-### Classification by Projection Surface
-
-Projections are classified into families by the type of geometric surface, each naturally suited to different regional shapes:
-
-### 1. Cylindrical Projections
-
-Project the earth onto a cylinder wrapped around it, then unroll.
-
-- **Characteristics**: Meridians are equally spaced parallel straight lines; parallels are also parallel straight lines
-- **Best suited for**: Regions near the equator, extending in the east-west direction
-- **Distortion pattern**: Minimum along the equator (or standard parallels), increasing toward the poles
-
-**Common projections:**
-
-| Projection Name                        | Distortion Property           | Use Cases                                                             |
-| -------------------------------------- | ----------------------------- | --------------------------------------------------------------------- |
-| Mercator                               | Conformal                     | Marine navigation, web maps (not suitable for global area comparison) |
-| Transverse Mercator                    | Conformal                     | North-south elongated small regions (basis of UTM, Gauss-Krüger)      |
-| Equal-Area Cylindrical                 | Equal-area                    | Area statistics near the equator                                      |
-| Plate Carrée (Equidistant Cylindrical) | Equidistant (along meridians) | Quick display, default coordinates for data exchange                  |
-
-### 2. Conic Projections
-
-Project the earth onto a cone placed over it, then unroll.
-
-- **Characteristics**: Meridians are straight lines radiating from the apex; parallels are concentric circular arcs
-- **Best suited for**: Mid-latitude (30°–60°) regions extending in the east-west direction
-- **Distortion pattern**: Minimum along the standard parallels, increasing to the north and south
-- **Key parameter**: Two standard parallels, typically placed at approximately 1/6 inward from the north and south boundaries of the mapping area
-
-**Common projections:**
-
-| Projection Name         | Distortion Property | Use Cases                                                       |
-| ----------------------- | ------------------- | --------------------------------------------------------------- |
-| Lambert Conformal Conic | Conformal           | Mid-latitude country/continent mapping (weather, aviation)      |
-| Albers Equal-Area Conic | Equal-area          | Statistical thematic maps for mid-latitude countries/continents |
-| Equidistant Conic       | Equidistant         | Distance measurement in mid-latitude regions                    |
-
-### 3. Azimuthal Projections
-
-Project the earth onto a plane tangent to a single point.
-
-- **Characteristics**: Radial pattern from the tangent point; azimuth angles from the center point are always correct
-- **Best suited for**: Polar regions, or circular areas centered on a specific point
-- **Distortion pattern**: Increases outward from the tangent point
-
-**Common projections:**
-
-| Projection Name              | Distortion Property             | Use Cases                                                    |
-| ---------------------------- | ------------------------------- | ------------------------------------------------------------ |
-| Stereographic                | Conformal                       | Polar mapping, precise local area mapping                    |
-| Lambert Azimuthal Equal-Area | Equal-area                      | Area statistics centered on a point (e.g., continental maps) |
-| Azimuthal Equidistant        | Equidistant (from center point) | Distance display from a city, airline route maps             |
-
-### 4. Pseudocylindrical Projections
-
-Variants of cylindrical projections where parallels remain straight lines but meridians curve.
-
-- **Characteristics**: Overall oval or similar shape, visually close to the earth's "natural feel"
-- **Best suited for**: World maps
-- **Distortion pattern**: Most accurate near the central meridian and equator, increasing toward edges
-
-**Common projections:**
-
-| Projection Name | Distortion Property | Use Cases                                                            |
-| --------------- | ------------------- | -------------------------------------------------------------------- |
-| Mollweide       | Equal-area          | Global distribution area statistics thematic maps                    |
-| Robinson        | Compromise          | General-purpose global display maps                                  |
-| Sinusoidal      | Equal-area          | Global area statistics for low-latitude regions                      |
-| Natural Earth   | Compromise          | Aesthetically pleasing global display maps                           |
-| Equal Earth     | Equal-area          | Aesthetically balanced global equal-area thematic maps (recommended) |
-
----
-
-## III. Differences in Projection Selection for GIS Analysis vs. Cartography
-
-Projection selection is not purely a technical issue — it also depends on the **purpose** of what you're doing. GIS analysis and cartographic mapping have different logics for projection requirements.
-
-> **Important: A single task can use multiple projections.** Within the same project, the GIS analysis phase and the final cartographic phase can use entirely different projections. For example: use an equal-area projection for area statistical analysis, then use a projection conforming to local cartographic standards for the final map output. Don't try to use a single projection for all stages — instead, choose the most suitable projection for each stage based on its purpose.
-
-### GIS Analysis: Projection Follows the Task
-
-In GIS spatial analysis, projection selection should **fully serve the analytical task's requirements**:
-
-| Analysis Task                      | Property to Preserve | Projection Type to Use                     | Example                                          |
-| ---------------------------------- | -------------------- | ------------------------------------------ | ------------------------------------------------ |
-| Area calculation, density analysis | Area                 | Equal-area projection                      | Calculate forest cover area by country           |
-| Distance/buffer analysis           | Distance             | Equidistant projection or UTM/Gauss-Krüger | Calculate distance from city to coastline        |
-| Direction/angle analysis           | Angles               | Conformal projection                       | Analyze wind directions, ocean currents          |
-| Shape analysis                     | Local shape          | Conformal projection                       | Terrain feature identification                   |
-| Small-area comprehensive analysis  | Balanced properties  | UTM / Gauss-Krüger                         | Multi-dimensional spatial analysis at city level |
-
-> **Principle: Accuracy of analytical results comes first; visual aesthetics don't matter.**
-
-### Cartography: Projection Selection Requires Comprehensive Consideration
-
-Projection selection in cartographic mapping is more complex, requiring simultaneous consideration of the following factors:
-
-**1. Local Cartographic Standards**
-
-Many countries and regions have official cartographic projection standards. When mapping a specific area, local standards should take priority:
-
-- National topographic base maps usually have legally mandated projections (e.g., China uses the Gauss-Krüger projection)
-- International publications may require specific projections
-- Industry standards may specify projections (e.g., aviation charts use Lambert Conformal Conic)
-
-**2. Thematic Map Subject Characteristics**
-
-Projection selection should serve thematic expression:
-
-- Themes showing area comparison (population density, land use) → Must use equal-area projection; otherwise area comparison will be distorted
-- Themes showing direction/flow (wind fields, ocean currents, migration routes) → Prefer conformal projection
-- Themes showing distance relationships (service coverage, radiation circles) → Prefer equidistant projection
-- General display themes → Compromise projection is sufficient
-
-**3. Comprehensive Trade-offs**
-
-When standard requirements and thematic needs conflict, **cartographic standards generally take priority** — because standards ensure data comparability and interoperability. When there are no explicit standard constraints, thematic expression needs take precedence.
-
-> **Note**: When standards and thematic needs are hard to reconcile, proactively ask the user: Do they need to follow specific cartographic standards? Do they prioritize accurate thematic data expression or overall visual aesthetics? Use this as the basis for projection selection decisions.
-
----
-
-## IV. Common Scenario Quick Reference Table
-
-The following lists recommended projection schemes for high-frequency mapping scenarios as a quick reference:
-
-### World Maps
-
-| Scenario                                                     | Recommended Projection   | Rationale                                    |
-| ------------------------------------------------------------ | ------------------------ | -------------------------------------------- |
-| Global statistical thematic maps (population, climate, etc.) | Equal Earth / Mollweide  | Equal-area, ensures accurate area comparison |
-| Global general display maps                                  | Robinson / Natural Earth | Compromise, visually natural and balanced    |
-| Global ocean/route maps                                      | Mercator                 | Conformal, directions and routes are correct |
-
-### Continental / Large Regional Maps
-
-| Scenario                             | Recommended Projection                                                | Rationale                                            |
-| ------------------------------------ | --------------------------------------------------------------------- | ---------------------------------------------------- |
-| Continental equal-area thematic maps | Albers Equal-Area Conic / Lambert Azimuthal Equal-Area                | Equal-area, suitable for large mid-latitude areas    |
-| Continental conformal mapping        | Lambert Conformal Conic                                               | Conformal, accurate shapes                           |
-| Polar regions                        | Stereographic (conformal) / Lambert Azimuthal Equal-Area (equal-area) | Azimuthal projections are naturally suited for poles |
-
-### National-Level Maps
-
-| Scenario                                        | Recommended Projection                            | Rationale                                          |
-| ----------------------------------------------- | ------------------------------------------------- | -------------------------------------------------- |
-| Mid-latitude country thematic maps (E-W extent) | Albers Equal-Area Conic / Lambert Conformal Conic | Conic projections suit mid-latitude E-W regions    |
-| Equatorial country thematic maps                | Mercator / Cylindrical Equal-Area                 | Cylindrical projections suit equatorial regions    |
-| North-south elongated countries (e.g., Chile)   | Transverse Mercator                               | Transverse cylindrical suits N-S elongated regions |
-
-### Small-Area Maps
-
-| Scenario                             | Recommended Projection | Rationale                                              |
-| ------------------------------------ | ---------------------- | ------------------------------------------------------ |
-| City-level precise mapping/analysis  | UTM / Gauss-Krüger     | All types of distortion are negligible at small scales |
-| Distance display centered on a point | Azimuthal Equidistant  | Accurate distances from center point                   |
-
----
-
-## Reference Documents
-
-| File                                   | When to Read                                                                                     |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `references/中国制图投影坐标系规范.md` | **When the task involves any part of China.** — read it before selecting a projection for China. |
