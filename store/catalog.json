@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-20T07:38:47.834Z",
+  "generatedAt": "2026-12-20T12:54:56.092Z",
   "bases": {
     "catalog": [
       "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@catalog",
@@ -8,9 +8,9 @@
       "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/catalog"
     ],
     "assets": [
-      "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/8d258f65f5398ec14b3b2a04ea5dc644730af3f3",
-      "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@8d258f65f5398ec14b3b2a04ea5dc644730af3f3",
-      "https://gcore.jsdelivr.net/gh/zzhonglei/GeoCode-Release@8d258f65f5398ec14b3b2a04ea5dc644730af3f3"
+      "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/0efe80332d2e33e638c2fff9c65ea56b07df6fbe",
+      "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@0efe80332d2e33e638c2fff9c65ea56b07df6fbe",
+      "https://gcore.jsdelivr.net/gh/zzhonglei/GeoCode-Release@0efe80332d2e33e638c2fff9c65ea56b07df6fbe"
     ]
   },
   "skills": [
@@ -837,7 +837,7 @@
     {
       "id": "projection-selection",
       "displayName": "Projection Selection",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "description": "Choose the right projected coordinate system for the task at hand.",
       "tags": [
         "projection",
@@ -848,17 +848,42 @@
       "author": "GeoCode",
       "license": "MIT",
       "deprecated": false,
-      "size": 25812,
+      "size": 40511,
       "downloadCount": 264,
       "packageFiles": [
         {
-          "source": "core/projection-selection/SKILL.299bc567.md",
+          "source": "core/projection-selection/SKILL.189e64b1.md",
           "dest": "SKILL.md",
           "ref": "catalog"
         },
         {
-          "source": "core/projection-selection/references/中国制图投影坐标系规范.00a8f024.md",
-          "dest": "references/中国制图投影坐标系规范.md",
+          "source": "core/projection-selection/references/australia.1790c7b7.md",
+          "dest": "references/australia.md",
+          "ref": "assets"
+        },
+        {
+          "source": "core/projection-selection/references/canada.0eb4adc1.md",
+          "dest": "references/canada.md",
+          "ref": "assets"
+        },
+        {
+          "source": "core/projection-selection/references/china.a503dc35.md",
+          "dest": "references/china.md",
+          "ref": "assets"
+        },
+        {
+          "source": "core/projection-selection/references/europe.2bf1987c.md",
+          "dest": "references/europe.md",
+          "ref": "assets"
+        },
+        {
+          "source": "core/projection-selection/references/japan.47b119cb.md",
+          "dest": "references/japan.md",
+          "ref": "assets"
+        },
+        {
+          "source": "core/projection-selection/references/united-states.d4eaea9b.md",
+          "dest": "references/united-states.md",
           "ref": "assets"
         }
       ]
@@ -1242,5 +1267,5 @@
       ]
     }
   ],
-  "lastStatsAt": "2026-12-20T07:38:48.225Z"
+  "lastStatsAt": "2026-12-20T12:54:56.454Z"
 }
