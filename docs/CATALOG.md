@@ -32,6 +32,8 @@ contributions/<id>/
 
 `<id>` 只用小写字母、数字与连字符。下载量按 id 归属,技能发布之后 id 不改。
 
+`manifest/README.md` 用英文;其他语言的版本命名为 `README.<界面语言>.md`,如 `README.zh-CN.md`,GeoCode 先显示界面语言的那一份,没有时显示英文的。README 中的图片与链接用相对路径即可。
+
 ### 2.2 `meta.json`
 
 | 字段 | 必填 | 说明 |
