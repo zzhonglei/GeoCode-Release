@@ -1,21 +1,22 @@
 # China Statistics Data
 
-Guidance for finding and downloading official thematic statistics from the National Bureau of Statistics of China.
+Gives GeoAgent the knowledge and conventions for getting official statistics from China's National Bureau of Statistics: where each level of data is, how to take figures from its data portal without signing in, and the definitions that change what the figures mean.
 
-## What it does
+## What GeoAgent can do with it
 
-This skill helps GeoAgent collect tabular thematic data from official Chinese statistical sources, especially the National Bureau of Statistics data portal and China Statistical Yearbook.
+- When a task needs socio-economic data of China's provinces or major cities, GeoAgent goes to the Bureau's data portal and transcribes the figures from its tables, which can be read without signing in.
+- GeoAgent knows what the Bureau's sites do not have, such as tables of every prefecture-level city or county, instead of searching for them in vain.
+- GeoAgent keeps apart figures that look alike but are not: resident and registered population, revised and earlier GDP, survey samples and population totals, and the figures of Hong Kong, Macao and Taiwan.
+- Every transcribed figure comes with its source page and the date it was transcribed.
 
-Because the NBS data portal is browser-based, GeoAgent must have Playwright MCP enabled before it can operate the website and download data. If Playwright MCP is not available, the skill instructs GeoAgent to ask the user to enable it from GeoCode's top-right status button.
+## Contents
 
-Typical tasks include downloading or compiling indicators such as GDP, population, employment, industry, agriculture, energy, environment, transport, education, and other socio-economic statistics for maps, charts, reports, or GIS joins.
+| Part               | Contents                                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Where the data are | The data portal and the main site, and where the data of the country, the provinces, the major cities and Hong Kong, Macao and Taiwan are |
+| The data portal    | 序列, which shows every region at once, and the 指标解释 of the tables                                               |
+| The yearbooks      | Where each edition is, the edition's year and the year of its figures, the form of its tables                        |
+| Definitions        | Resident and registered population, revised GDP, the provinces' sum and the national total, survey samples, Hong Kong, Macao and Taiwan |
+| Transcribing       | Missing values, source and date, marking figures not from the Bureau                                                |
 
-## Main sources
-
-- National Bureau of Statistics data portal: <https://data.stats.gov.cn/>
-- National Bureau of Statistics data index: <https://www.stats.gov.cn/sj/>
-- China Statistical Yearbook: <https://www.stats.gov.cn/sj/ndsj/>
-
-## Author
-
-GeoCode.
+The pages and definitions it describes were checked on the Bureau's sites.
