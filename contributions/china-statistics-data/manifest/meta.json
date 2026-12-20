@@ -1,8 +1,8 @@
 {
-  "version": "0.1.1",
+  "version": "1.0.0",
   "displayName": "China Statistics Data",
-  "description": "Guidance for finding and downloading official thematic statistics from the National Bureau of Statistics of China.",
+  "description": "Official statistics of China, its provinces and major cities, from the National Bureau of Statistics.",
   "author": "GeoCode",
-  "tags": ["china", "statistics", "nbs", "thematic-data", "data-download"],
+  "tags": ["china", "statistics", "nbs", "socio-economic", "gis"],
   "license": "MIT"
 }
