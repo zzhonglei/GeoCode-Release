@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-20T12:54:56.092Z",
+  "generatedAt": "2026-12-20T17:15:25.521Z",
   "bases": {
     "catalog": [
       "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@catalog",
@@ -57,23 +57,23 @@
     {
       "id": "china-statistics-data",
       "displayName": "China Statistics Data",
-      "version": "0.1.1",
-      "description": "Guidance for finding and downloading official thematic statistics from the National Bureau of Statistics of China.",
+      "version": "1.0.0",
+      "description": "Official statistics of China, its provinces and major cities, from the National Bureau of Statistics.",
       "tags": [
         "china",
         "statistics",
         "nbs",
-        "thematic-data",
-        "data-download"
+        "socio-economic",
+        "gis"
       ],
       "author": "GeoCode",
       "license": "MIT",
       "deprecated": false,
-      "size": 11164,
+      "size": 4568,
       "downloadCount": 165,
       "packageFiles": [
         {
-          "source": "core/china-statistics-data/SKILL.9730863e.md",
+          "source": "core/china-statistics-data/SKILL.b47329d5.md",
           "dest": "SKILL.md",
           "ref": "catalog"
         }
@@ -1267,5 +1267,5 @@
       ]
     }
   ],
-  "lastStatsAt": "2026-12-20T12:54:56.454Z"
+  "lastStatsAt": "2026-12-20T17:15:25.808Z"
 }
