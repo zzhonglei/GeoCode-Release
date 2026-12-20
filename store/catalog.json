@@ -94,7 +94,7 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/docx",
       "size": 1166158,
-      "downloadCount": 248,
+      "downloadCount": 253,
       "packageFiles": [
         {
           "source": "core/docx/LICENSE.58d1e17f.txt",
@@ -417,7 +417,7 @@
       "license": "MIT",
       "deprecated": false,
       "size": 62085,
-      "downloadCount": 267,
+      "downloadCount": 270,
       "packageFiles": [
         {
           "source": "core/gee-scripting/SKILL.d9a70d7b.md",
@@ -461,7 +461,7 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/pdf",
       "size": 68603,
-      "downloadCount": 185,
+      "downloadCount": 191,
       "packageFiles": [
         {
           "source": "core/pdf/FORMS.d5df5757.md",
@@ -540,7 +540,7 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/pptx",
       "size": 1199661,
-      "downloadCount": 0,
+      "downloadCount": 2,
       "packageFiles": [
         {
           "source": "core/pptx/LICENSE.58d1e17f.txt",
@@ -849,7 +849,7 @@
       "license": "MIT",
       "deprecated": false,
       "size": 25812,
-      "downloadCount": 261,
+      "downloadCount": 264,
       "packageFiles": [
         {
           "source": "core/projection-selection/SKILL.299bc567.md",
@@ -878,7 +878,7 @@
       "license": "MIT",
       "deprecated": false,
       "size": 6846856,
-      "downloadCount": 408,
+      "downloadCount": 412,
       "packageFiles": [
         {
           "source": "core/thematic-map/SKILL.c921ea95.md",
@@ -972,7 +972,7 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
       "size": 1164621,
-      "downloadCount": 247,
+      "downloadCount": 252,
       "packageFiles": [
         {
           "source": "core/xlsx/LICENSE.58d1e17f.txt",
@@ -1242,5 +1242,5 @@
       ]
     }
   ],
-  "lastStatsAt": "2026-12-18T13:07:46.566Z"
+  "lastStatsAt": "2026-12-20T00:52:37.679Z"
 }
