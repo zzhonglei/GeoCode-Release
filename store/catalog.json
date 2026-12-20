@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-20T07:28:48.642Z",
+  "generatedAt": "2026-12-20T07:38:47.834Z",
   "bases": {
     "catalog": [
       "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@catalog",
@@ -17,7 +17,7 @@
     {
       "id": "china-admin-boundaries",
       "displayName": "China Admin Boundaries",
-      "version": "0.2.0",
+      "version": "1.0.0",
       "description": "Official, compliant vector boundaries of China's provinces, cities and counties.",
       "tags": [
         "china",
@@ -1242,5 +1242,5 @@
       ]
     }
   ],
-  "lastStatsAt": "2026-12-20T07:28:49.517Z"
+  "lastStatsAt": "2026-12-20T07:38:48.225Z"
 }
