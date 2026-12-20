@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-18T13:07:45.959Z",
+  "generatedAt": "2026-12-20T07:28:48.642Z",
   "bases": {
     "catalog": [
       "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@catalog",
@@ -8,16 +8,16 @@
       "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/catalog"
     ],
     "assets": [
-      "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/b6f40ec78d09392d6e803c06af411e0c92ac03de",
-      "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@b6f40ec78d09392d6e803c06af411e0c92ac03de",
-      "https://gcore.jsdelivr.net/gh/zzhonglei/GeoCode-Release@b6f40ec78d09392d6e803c06af411e0c92ac03de"
+      "https://raw.githubusercontent.com/zzhonglei/GeoCode-Release/8d258f65f5398ec14b3b2a04ea5dc644730af3f3",
+      "https://cdn.jsdelivr.net/gh/zzhonglei/GeoCode-Release@8d258f65f5398ec14b3b2a04ea5dc644730af3f3",
+      "https://gcore.jsdelivr.net/gh/zzhonglei/GeoCode-Release@8d258f65f5398ec14b3b2a04ea5dc644730af3f3"
     ]
   },
   "skills": [
     {
       "id": "china-admin-boundaries",
       "displayName": "China Admin Boundaries",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Official, compliant vector boundaries of China's provinces, cities and counties.",
       "tags": [
         "china",
@@ -29,11 +29,11 @@
       "author": "GeoCode",
       "license": "MIT",
       "deprecated": false,
-      "size": 18820846,
+      "size": 17041682,
       "downloadCount": 249,
       "packageFiles": [
         {
-          "source": "core/china-admin-boundaries/SKILL.f1778b8e.md",
+          "source": "core/china-admin-boundaries/SKILL.078afe6b.md",
           "dest": "SKILL.md",
           "ref": "catalog"
         },
@@ -43,7 +43,7 @@
           "ref": "assets"
         },
         {
-          "source": "core/china-admin-boundaries/data/china_county.22db6c54.geojson",
+          "source": "core/china-admin-boundaries/data/china_county.bc0a9c4a.geojson",
           "dest": "data/china_county.geojson",
           "ref": "assets"
         },
@@ -1242,5 +1242,5 @@
       ]
     }
   ],
-  "lastStatsAt": "2026-12-20T00:52:37.679Z"
+  "lastStatsAt": "2026-12-20T07:28:49.517Z"
 }
