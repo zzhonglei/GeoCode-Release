@@ -392,16 +392,32 @@
       "2026-12-18": 3
     },
     "/core/pdf/SKILL.d1c7caf5.md": {
-      "2026-12-18": 3
+      "2026-12-18": 3,
+      "2026-12-20": 3
     },
     "/core/docx/SKILL.895d5aa6.md": {
-      "2026-12-18": 2
+      "2026-12-18": 2,
+      "2026-12-20": 3
     },
     "/core/pptx/SKILL.598c981d.md": {
-      "2026-12-18": 2
+      "2026-12-18": 2,
+      "2026-12-20": 3
     },
     "/core/xlsx/SKILL.f32b1c2b.md": {
-      "2026-12-18": 2
+      "2026-12-18": 2,
+      "2026-12-20": 3
+    },
+    "/core/china-admin-boundaries/SKILL.078afe6b.md": {
+      "2026-12-20": 3
+    },
+    "/core/china-statistics-data/SKILL.b47329d5.md": {
+      "2026-12-20": 3
+    },
+    "/core/projection-selection/SKILL.189e64b1.md": {
+      "2026-12-20": 3
+    },
+    "/core/china-statistics-data/SKILL.e4068705.md": {
+      "2026-12-20": 2
     }
   }
 }

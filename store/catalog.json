@@ -30,7 +30,7 @@
       "license": "MIT",
       "deprecated": false,
       "size": 17041682,
-      "downloadCount": 249,
+      "downloadCount": 252,
       "packageFiles": [
         {
           "source": "core/china-admin-boundaries/SKILL.078afe6b.md",
@@ -70,7 +70,7 @@
       "license": "MIT",
       "deprecated": false,
       "size": 4871,
-      "downloadCount": 165,
+      "downloadCount": 170,
       "packageFiles": [
         {
           "source": "core/china-statistics-data/SKILL.e4068705.md",
@@ -94,7 +94,7 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/docx",
       "size": 1166158,
-      "downloadCount": 253,
+      "downloadCount": 256,
       "packageFiles": [
         {
           "source": "core/docx/LICENSE.58d1e17f.txt",
@@ -461,7 +461,7 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/pdf",
       "size": 68603,
-      "downloadCount": 191,
+      "downloadCount": 194,
       "packageFiles": [
         {
           "source": "core/pdf/FORMS.d5df5757.md",
@@ -540,7 +540,7 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/pptx",
       "size": 1199661,
-      "downloadCount": 2,
+      "downloadCount": 5,
       "packageFiles": [
         {
           "source": "core/pptx/LICENSE.58d1e17f.txt",
@@ -849,7 +849,7 @@
       "license": "MIT",
       "deprecated": false,
       "size": 40511,
-      "downloadCount": 264,
+      "downloadCount": 267,
       "packageFiles": [
         {
           "source": "core/projection-selection/SKILL.189e64b1.md",
@@ -997,7 +997,7 @@
       "deprecated": false,
       "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
       "size": 1164621,
-      "downloadCount": 252,
+      "downloadCount": 255,
       "packageFiles": [
         {
           "source": "core/xlsx/LICENSE.58d1e17f.txt",
@@ -1267,5 +1267,5 @@
       ]
     }
   ],
-  "lastStatsAt": "2026-12-20T18:31:35.445Z"
+  "lastStatsAt": "2026-12-22T00:26:23.193Z"
 }
